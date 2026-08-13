@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
+  <!-- Partner redirect utilities -->
+  <script src="../js/config.js"></script>
+  <script src="../js/partner-utils.js"></script>
 </head>
 <body>
 <div class="loader-overlay" id="pageLoader"><div class="spinner"></div><div class="loader-brand">Voyage<span>AI</span></div></div>
@@ -128,7 +131,7 @@ async function doBusSearch(e){
         <div class="result-price-from">from</div>
         <div class="result-price">₹${b.price}</div>
         <div class="result-price-per">per seat</div>
-        <button class="btn btn-gold btn-sm" style="margin-top:.5rem;" onclick="bookBus('${b.op}',${b.price})">Book</button>
+        <button class="btn btn-partner btn-sm" style="margin-top:.5rem;" onclick="redirectToPartner('buses', {operator:'${b.op}',price:${b.price}})">Book with Partner</button>
       </div>
     </div>
   `).join('');

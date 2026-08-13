@@ -4,12 +4,15 @@
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hotels — VoyageAI</title>
   <meta name="description" content="Find and book hotels worldwide. 50,000+ properties, best price guaranteed." />
-  <meta name="theme-color" content="#050A18" />
+  <meta name="theme-color" content="#1A1A1A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏨</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
+  <!-- Partner redirect utilities -->
+  <script src="../js/config.js"></script>
+  <script src="../js/partner-utils.js"></script>
 </head>
 <body>
 <div class="loader-overlay" id="pageLoader"><div class="spinner"></div><div class="loader-brand">Voyage<span>AI</span></div></div>
@@ -214,7 +217,7 @@ function renderHotels(hotels) {
           <div style="text-align:right;">
             <div style="font-size:.7rem;color:var(--muted);font-family:var(--font-ui);">per night from</div>
             <div style="font-family:var(--font-serif);font-size:1.6rem;font-weight:700;color:var(--gold-lt);">₹${h.price.toLocaleString('en-IN')}</div>
-            <button class="btn btn-gold btn-sm" onclick="bookHotel('${h.name}',${h.price})">Book Now</button>
+            <button class="btn btn-partner btn-sm" onclick="redirectToPartner('hotels', {hotel:'${h.name}',price:${h.price}})">Book with Partner</button>
           </div>
         </div>
       </div>

@@ -4,12 +4,14 @@
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Currency Exchange — VoyageAI</title>
   <meta name="description" content="Live currency exchange rates. Convert, buy or sell foreign currency at best rates." />
-  <meta name="theme-color" content="#050A18" />
+  <meta name="theme-color" content="#1A1A1A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💱</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
+  <!-- Config with mock rates -->
+  <script src="../js/config.js"></script>
 </head>
 <body>
 <div class="loader-overlay" id="pageLoader"><div class="spinner"></div><div class="loader-brand">Voyage<span>AI</span></div></div>
@@ -27,7 +29,7 @@
   <div class="page-hero-content container">
     <p class="section-label">Live Exchange Rates</p>
     <h1 class="page-hero-title">Currency Exchange</h1>
-    <p class="page-hero-sub">Best rates guaranteed. Home delivery available in 100+ cities.</p>
+    <p class="page-hero-sub">Compare indicative rates. VoyageAI does not sell foreign currency — verify rates with your bank.</p>
   </div>
 </div>
 
@@ -92,6 +94,16 @@
       </div>
     </div>
 
+    <!-- DISCLAIMER -->
+    <div style="margin-top:var(--sp-2xl);padding:var(--sp-lg);background:rgba(255,193,7,0.08);border:1px solid rgba(255,193,7,0.2);border-radius:var(--r-lg);border-left:3px solid #FFC107;">
+      <p style="font-size:0.75rem;color:rgba(255,255,255,0.85);font-family:var(--font-ui);line-height:1.7;margin:0;">
+        <strong style="color:#FFC107;">⚠️ Important Notice:</strong> The rates shown are <strong>indicative only</strong> and may vary at the time of actual transaction. 
+        VoyageAI <strong>does not sell, buy, or exchange foreign currency</strong>. These rates are for reference and comparison only. 
+        Always verify the current rate with your bank or authorized forex dealer before making any transaction. 
+        VoyageAI is not responsible for any discrepancy between displayed rates and actual transaction rates.
+      </p>
+    </div>
+
     <!-- LIVE RATES TABLE -->
     <div style="margin-top:var(--sp-3xl);">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-xl);flex-wrap:wrap;gap:1rem;">
@@ -132,16 +144,18 @@
 <footer class="footer"><div class="container"><p style="font-size:.78rem;color:rgba(255,255,255,.3);text-align:center;">© 2026 VoyageAI. All rights reserved. Rates are indicative; actual rates may vary.</p></div></footer>
 <script src="../js/main.js"></script>
 <script>
-// Fallback rates (INR base, will be overridden by live API)
+// Use mock rates from VoyageConfig (no live API call for security/compliance)
+// VoyageConfig.mockRates is defined in js/config.js
+let liveRates = { ...VoyageConfig.mockRates.rates, INR: 1 };
+let ratesLoaded = false;
+
+// Fallback rates (same as mockRates for consistency)
 const FALLBACK_RATES = {
   INR:1, USD:0.01199, EUR:0.01111, GBP:0.00947, AED:0.04404,
   SGD:0.01620, THB:0.41890, JPY:1.82430, AUD:0.01860,
   CAD:0.01630, CHF:0.01080, NZD:0.02020, MYR:0.05610,
   HKD:0.09380, ZAR:0.22000, BHD:0.00452, KWD:0.00368,
 };
-
-let liveRates = {...FALLBACK_RATES};
-let ratesLoaded = false;
 
 const CURRENCY_INFO = {
   INR:{flag:'🇮🇳',name:'Indian Rupee',best:'Travel'},
@@ -159,20 +173,35 @@ const CURRENCY_INFO = {
 };
 
 async function loadRates(base='INR') {
+  // Mock rates only — no live API call for frontend security/compliance
+  // Real implementation would use a backend proxy
   try {
-    const res = await fetch(`https://open.er-api.com/v6/latest/${base}`);
-    if (!res.ok) throw new Error('API error');
-    const data = await res.json();
-    if (data.result !== 'success') throw new Error('Bad response');
-    liveRates = data.rates;
+    liveRates = { ...VoyageConfig.mockRates.rates, INR: 1 };
     ratesLoaded = true;
-    document.getElementById('lastUpdated').textContent = `Rates updated: ${new Date(data.time_last_update_unix*1000).toLocaleString('en-IN')} · Source: Open Exchange Rates`;
-    document.getElementById('apiStatus').innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:#4CD964;display:inline-block;"></span> Live';
-    renderRatesTable(data.rates);
+    
+    // Show last updated from config
+    const now = new Date();
+    document.getElementById('lastUpdated').innerHTML = `
+      <span style="color:#FFB347;">⚠️ Indicative rates</span> · 
+      ${VoyageConfig.mockRates.lastUpdated} · 
+      <span style="color:var(--muted);">Updated: ${now.toLocaleTimeString('en-IN')}</span>
+    `;
+    
+    // Show as cached (not live) for transparency
+    document.getElementById('apiStatus').innerHTML = `
+      <span style="width:8px;height:8px;border-radius:50%;background:#FFB347;display:inline-block;"></span> 
+      Cached (Indicative)
+    `;
+    
+    renderRatesTable(VoyageConfig.mockRates.rates);
     convertCurrency();
   } catch(err) {
-    document.getElementById('apiStatus').innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:#FFB347;display:inline-block;"></span> Cached';
-    document.getElementById('lastUpdated').textContent = 'Using cached rates · Live rates temporarily unavailable';
+    console.error('Rate load error:', err);
+    document.getElementById('apiStatus').innerHTML = `
+      <span style="width:8px;height:8px;border-radius:50%;background:#FF6B6B;display:inline-block;"></span> 
+      Unable to load
+    `;
+    document.getElementById('lastUpdated').textContent = 'Using standard indicative rates · VoyageAI does not process forex transactions';
     renderRatesTable(null);
     convertCurrency();
   }
@@ -248,7 +277,9 @@ function orderForex() {
   const from    = document.getElementById('fromCurrency').value;
   const to      = document.getElementById('toCurrency').value;
   const receive = document.getElementById('toAmount').textContent;
-  showToast(`💱 Forex order placed! ${amount} ${from} → ${receive} ${to}. Delivery within 24 hrs.`,'success',5000);
+  
+  // Show disclaimer that this is not an actual order
+  showToast(`⚠️ This is for reference only. VoyageAI does not process forex transactions. Contact your bank to buy ${from} currency.`, 'info', 6000);
 }
 
 window.addEventListener('load', () => {

@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Flights — VoyageAI</title>
   <meta name="description" content="Search flights across 500+ airlines. Best fares, real-time availability." />
-  <meta name="theme-color" content="#050A18" />
+  <meta name="theme-color" content="#1A1A1A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
+  <!-- Partner redirect utilities -->
+  <script src="../js/config.js"></script>
+  <script src="../js/partner-utils.js"></script>
 </head>
 <body>
 
@@ -393,7 +396,7 @@ function renderFlights(flights, from, to) {
         <div class="result-price-from">from</div>
         <div class="result-price">₹${f.price.toLocaleString('en-IN')}</div>
         <div class="result-price-per">per person</div>
-        <button class="btn btn-gold btn-sm" style="margin-top:.5rem;" onclick="bookFlight('${f.flightNo}',${f.price})">Book</button>
+        <button class="btn btn-partner btn-sm" style="margin-top:.5rem;" onclick="redirectToPartner('flights', {airline:'${f.flightNo}',price:${f.price}})">Book with Partner</button>
       </div>
     </div>
   `).join('');
@@ -423,7 +426,8 @@ function clearFilters() {
 }
 
 function bookFlight(flightNo, price) {
-  showToast(`✈ Flight ${flightNo} added to cart! Total: ₹${price.toLocaleString('en-IN')}`, 'success');
+  // Redirect to partner instead
+  redirectToPartner('flights', {flight: flightNo, price: price});
 }
 
 // Auto-search on page load if params exist

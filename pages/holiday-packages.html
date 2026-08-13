@@ -4,12 +4,15 @@
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Holiday Packages — VoyageAI</title>
   <meta name="description" content="Curated holiday packages from basic to luxury. Customised tours for every budget." />
-  <meta name="theme-color" content="#050A18" />
+  <meta name="theme-color" content="#1A1A1A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
+  <!-- Partner redirect utilities -->
+  <script src="../js/config.js"></script>
+  <script src="../js/partner-utils.js"></script>
 </head>
 <body>
 <div class="loader-overlay" id="pageLoader"><div class="spinner"></div><div class="loader-brand">Voyage<span>AI</span></div></div>
@@ -104,7 +107,7 @@
     <div class="modal-body" id="pkgModalBody"></div>
     <div class="modal-footer">
       <button class="btn btn-glass" onclick="closePkgModal()">Close</button>
-      <button class="btn btn-gold" id="pkgBookBtn">Book This Package</button>
+      <button class="btn btn-partner" id="pkgBookBtn">Submit Enquiry</button>
     </div>
   </div>
 </div>
@@ -207,7 +210,17 @@ function openPkgModal(id) {
       <div style="font-size:.78rem;color:var(--muted);font-family:var(--font-ui);">All taxes & fees incl.<br/>Customisable on request</div>
     </div>
   `;
-  document.getElementById('pkgBookBtn').onclick = () => { closePkgModal(); showToast(`🌴 ${p.title} — Enquiry sent! Our travel expert will call you shortly.`, 'success', 5000); };
+  document.getElementById('pkgBookBtn').onclick = () => { 
+    submitEnquiry({
+      packageTitle: p.title,
+      destination: p.dest,
+      nights: p.nights,
+      price: p.price,
+      tier: p.tier
+    }, 'holiday_package');
+    closePkgModal(); 
+    showToast(`🌴 ${p.title} — Enquiry submitted! We'll contact you within 24 hours.`, 'success', 5000); 
+  };
   document.getElementById('pkgModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }

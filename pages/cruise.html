@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
+  <!-- Partner redirect utilities -->
+  <script src="../js/config.js"></script>
+  <script src="../js/partner-utils.js"></script>
 </head>
 <body>
 <div class="loader-overlay" id="pageLoader"><div class="spinner"></div><div class="loader-brand">Voyage<span>AI</span></div></div>
@@ -20,7 +23,7 @@
 <div class="mobile-menu" id="mobileMenu"><a href="../index.html">🏠 Home</a><a href="flights.html">✈ Flights</a><a href="hotels.html">🏨 Hotels</a><a href="trains.html">🚂 Trains</a><a href="buses.html">🚌 Buses</a><a href="cabs.html">🚖 Cabs</a><a href="holiday-packages.html">🌴 Packages</a><a href="visa.html">📋 Visa</a><a href="cruise.html">🚢 Cruise</a><a href="travel-insurance.html">🛡 Insurance</a><a href="currency-exchange.html">💱 Currency</a></div>
 
 <div class="page-hero" style="padding-bottom:80px;">
-  <div class="page-hero-bg" style="background:radial-gradient(ellipse at center,rgba(0,100,200,.3) 0%,transparent 70%);"></div>
+  <div class="page-hero-bg" style="background:radial-gradient(ellipse at center,rgba(201,168,76,.15) 0%,transparent 70%);"></div>
   <div class="page-hero-content container">
     <p class="section-label">Sail in Luxury</p>
     <h1 class="page-hero-title">Ocean Cruises</h1>
@@ -146,7 +149,7 @@ function renderCruises(cruises) {
             <div style="font-size:.7rem;color:var(--muted);font-family:var(--font-ui);">from per person</div>
             <div style="font-family:var(--font-serif);font-size:1.5rem;font-weight:700;color:var(--gold-lt);">₹${c.price.toLocaleString('en-IN')}</div>
           </div>
-          <button class="btn btn-gold btn-sm" onclick="bookCruise('${c.ship}',${c.price})">Book Cruise</button>
+          <button class="btn btn-partner btn-sm" onclick="redirectToPartner('cruise', {ship:'${c.ship}',price:${c.price}})">Book with Partner</button>
         </div>
       </div>
     </div>
