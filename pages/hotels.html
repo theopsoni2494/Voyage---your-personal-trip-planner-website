@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotels — VoyageAI</title>
+  <meta name="description" content="Find and book hotels worldwide. 50,000+ properties, best price guaranteed." />
+  <meta name="theme-color" content="#050A18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏨</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="loader-overlay" id="pageLoader"><div class="spinner"></div><div class="loader-brand">Voyage<span>AI</span></div></div>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<nav class="navbar scrolled" id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="logo-icon">✈</div>Voyage<span>AI</span></a>
+  <ul class="nav-links">
+    <li><a href="flights.html">Flights</a></li>
+    <li><a href="hotels.html" class="active">Hotels</a></li>
+    <li><a href="holiday-packages.html">Packages</a></li>
+    <li><a href="trains.html">Trains</a></li>
+    <li><a href="visa.html">Visa</a></li>
+    <li><a href="cruise.html">Cruise</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#" class="btn btn-glass btn-sm">Sign In</a>
+    <a href="#" class="btn btn-gold btn-sm">Get Started</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html">🏠 Home</a><a href="flights.html">✈ Flights</a><a href="hotels.html">🏨 Hotels</a>
+  <a href="trains.html">🚂 Trains</a><a href="buses.html">🚌 Buses</a><a href="cabs.html">🚖 Cabs</a>
+  <a href="holiday-packages.html">🌴 Packages</a><a href="visa.html">📋 Visa</a>
+  <a href="cruise.html">🚢 Cruise</a><a href="travel-insurance.html">🛡 Insurance</a><a href="currency-exchange.html">💱 Currency</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="page-hero-content container">
+    <p class="section-label">Stay in Comfort</p>
+    <h1 class="page-hero-title">Find Perfect Hotels</h1>
+    <p class="page-hero-sub">50,000+ properties worldwide. Best price guaranteed.</p>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div style="background:var(--navy);padding:var(--sp-xl) 0;">
+  <div class="container">
+    <div class="search-widget">
+      <div class="search-panels">
+        <div class="search-panel active">
+          <form class="search-form-row cols-3" id="hotelSearchForm" onsubmit="doHotelSearch(event)">
+            <div class="form-group">
+              <label class="form-label" for="dest">Destination</label>
+              <input class="form-input" id="dest" name="dest" type="text" placeholder="City, area or hotel name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="checkin">Check-in</label>
+              <input class="form-input" id="checkin" name="checkin" type="date" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="checkout">Check-out</label>
+              <input class="form-input" id="checkout" name="checkout" type="date" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rooms">Rooms &amp; Guests</label>
+              <select class="form-select" id="rooms" name="rooms">
+                <option>1 Room, 1 Adult</option>
+                <option selected>1 Room, 2 Adults</option>
+                <option>1 Room, 2 Adults + 1 Child</option>
+                <option>2 Rooms, 4 Adults</option>
+                <option>3 Rooms, 6 Adults</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Search Hotels</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<section class="section">
+  <div class="container">
+    <div class="search-layout">
+
+      <!-- FILTERS -->
+      <aside class="filters-panel">
+        <div class="filters-title">Filters <span class="filters-clear" onclick="clearFilters()">Clear All</span></div>
+        <div class="filter-group">
+          <div class="filter-group-label">Star Rating</div>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>⭐⭐⭐⭐⭐ 5 Stars</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>⭐⭐⭐⭐ 4 Stars</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>⭐⭐⭐ 3 Stars</span></label>
+          <label class="filter-checkbox"><input type="checkbox"><span>⭐⭐ 2 Stars</span></label>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-label">Price per Night</div>
+          <input type="range" class="range-slider" min="500" max="50000" value="50000" oninput="document.getElementById('hotelPriceLabel').textContent='₹'+parseInt(this.value).toLocaleString('en-IN')" />
+          <div class="range-labels"><span>₹500</span><span id="hotelPriceLabel">₹50,000</span></div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-label">Guest Rating</div>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>9+ Exceptional</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>8+ Excellent</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>7+ Very Good</span></label>
+          <label class="filter-checkbox"><input type="checkbox"><span>6+ Good</span></label>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-label">Amenities</div>
+          <label class="filter-checkbox"><input type="checkbox"><span>Swimming Pool</span></label>
+          <label class="filter-checkbox"><input type="checkbox"><span>Free WiFi</span></label>
+          <label class="filter-checkbox"><input type="checkbox"><span>Spa & Wellness</span></label>
+          <label class="filter-checkbox"><input type="checkbox"><span>Restaurant</span></label>
+          <label class="filter-checkbox"><input type="checkbox"><span>Fitness Center</span></label>
+          <label class="filter-checkbox"><input type="checkbox"><span>Airport Shuttle</span></label>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-label">Meal Plan</div>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>Room Only</span></label>
+          <label class="filter-checkbox"><input type="checkbox"><span>Breakfast Included</span></label>
+          <label class="filter-checkbox"><input type="checkbox"><span>Half Board</span></label>
+          <label class="filter-checkbox"><input type="checkbox"><span>All Inclusive</span></label>
+        </div>
+      </aside>
+
+      <!-- RESULTS -->
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-lg);flex-wrap:wrap;gap:.5rem;">
+          <div>
+            <span style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;">Available Hotels</span>
+            <span id="hotelCount" style="font-size:.8rem;color:var(--muted);margin-left:.5rem;font-family:var(--font-ui);"></span>
+          </div>
+          <div style="display:flex;gap:.5rem;">
+            <button class="trip-type-btn active" onclick="sortHotels('price',this)">Lowest Price</button>
+            <button class="trip-type-btn" onclick="sortHotels('rating',this)">Top Rated</button>
+            <button class="trip-type-btn" onclick="sortHotels('stars',this)">Stars</button>
+          </div>
+        </div>
+        <div id="hotelResults">
+          <div style="text-align:center;padding:3rem 0;"><div class="spinner" style="margin:0 auto 1rem;"></div><p style="color:var(--muted);font-family:var(--font-ui);">Finding the best hotels for you…</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:var(--sp-xl);border-bottom:1px solid rgba(255,255,255,.06);"><a href="../index.html" class="nav-logo"><div class="logo-icon">✈</div>Voyage<span>AI</span></a></div><p style="font-size:.78rem;color:rgba(255,255,255,.3);margin-top:var(--sp-xl);text-align:center;">© 2026 VoyageAI. All rights reserved.</p></div></footer>
+
+<script src="../js/main.js"></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const destInput = document.getElementById('dest');
+if (params.get('dest') && destInput) destInput.value = params.get('dest');
+
+// Dates
+const ci = document.getElementById('checkin'); const co = document.getElementById('checkout');
+const today = new Date(); const t1 = new Date(today); t1.setDate(today.getDate()+1); const t2 = new Date(today); t2.setDate(today.getDate()+3);
+if(ci){ ci.value=t1.toISOString().split('T')[0]; ci.min=today.toISOString().split('T')[0]; }
+if(co){ co.value=t2.toISOString().split('T')[0]; co.min=t1.toISOString().split('T')[0]; }
+
+let allHotels = [];
+
+const hotelData = [
+  {name:'The Grand Palace Hotel',stars:5,rating:9.4,reviews:2140,price:18500,amenities:['Pool','Spa','WiFi','Gym','Fine Dining','Concierge'],img:'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&q=80',badge:'Luxury Pick'},
+  {name:'Sunset Overwater Villas',stars:5,rating:9.1,reviews:876,price:24000,amenities:['Private Pool','Butler','WiFi','All-Inclusive','Seaplane Transfer'],img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500&q=80',badge:'Exclusive'},
+  {name:'City View Premium Suites',stars:5,rating:8.8,reviews:1560,price:12800,amenities:['Rooftop Pool','Spa','WiFi','Restaurant','Bar'],img:'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=500&q=80',badge:''},
+  {name:'Heritage Boutique Hotel',stars:4,rating:8.6,reviews:3200,price:7500,amenities:['WiFi','Restaurant','Pool','Breakfast'],img:'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=500&q=80',badge:'Travellers Choice'},
+  {name:'Urban Chic Hotel & Spa',stars:4,rating:8.3,reviews:4100,price:5800,amenities:['Spa','WiFi','Gym','Restaurant'],img:'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=500&q=80',badge:''},
+  {name:'The Cozy Inn',stars:3,rating:7.9,reviews:6800,price:2800,amenities:['WiFi','Breakfast','AC','TV'],img:'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&q=80',badge:'Value Deal'},
+];
+
+async function doHotelSearch(e) {
+  e.preventDefault();
+  const dest = document.getElementById('dest').value || 'your destination';
+  const resultsDiv = document.getElementById('hotelResults');
+  const countEl    = document.getElementById('hotelCount');
+  resultsDiv.innerHTML = `<div style="text-align:center;padding:3rem 0;"><div class="spinner" style="margin:0 auto 1rem;"></div><p style="color:var(--muted);font-family:var(--font-ui);">Searching hotels in ${dest}…</p></div>`;
+  countEl.textContent = '';
+  await new Promise(r=>setTimeout(r,1200));
+  allHotels = hotelData.map(h => ({...h, name: h.name.replace('your destination', dest)}));
+  renderHotels(allHotels);
+}
+
+function renderHotels(hotels) {
+  const resultsDiv = document.getElementById('hotelResults');
+  const countEl    = document.getElementById('hotelCount');
+  countEl.textContent = `${hotels.length} hotels found`;
+  resultsDiv.innerHTML = hotels.map((h,i)=>`
+    <div class="hotel-card" style="animation:fadeInUp .5s ${i*.08}s both;">
+      <div class="hotel-card-img">
+        <img src="${h.img}" alt="${h.name}" loading="lazy" />
+        ${h.badge?`<span class="badge badge-gold" style="position:absolute;top:.75rem;left:.75rem;">${h.badge}</span>`:''}
+      </div>
+      <div class="hotel-card-body">
+        <div class="hotel-stars">${'★'.repeat(h.stars)}${'☆'.repeat(5-h.stars)}</div>
+        <div class="hotel-name">${h.name}</div>
+        <div class="hotel-location">📍 ${document.getElementById('dest').value||'Destination'}</div>
+        <div class="hotel-amenities">${h.amenities.map(a=>`<span class="hotel-amenity">${a}</span>`).join('')}</div>
+        <div class="hotel-card-footer">
+          <div class="hotel-rating">
+            <div class="hotel-rating-score">${h.rating}</div>
+            <div>
+              <div class="hotel-rating-label" style="font-weight:600;font-size:.82rem;color:#fff;">${h.rating>=9?'Exceptional':h.rating>=8?'Excellent':'Very Good'}</div>
+              <div class="hotel-rating-label">${h.reviews.toLocaleString()} reviews</div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:.7rem;color:var(--muted);font-family:var(--font-ui);">per night from</div>
+            <div style="font-family:var(--font-serif);font-size:1.6rem;font-weight:700;color:var(--gold-lt);">₹${h.price.toLocaleString('en-IN')}</div>
+            <button class="btn btn-gold btn-sm" onclick="bookHotel('${h.name}',${h.price})">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function sortHotels(by, btn) {
+  document.querySelectorAll('[onclick*="sortHotels"]').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+  const sorted = [...allHotels].sort((a,b)=>by==='price'?a.price-b.price:by==='rating'?b.rating-a.rating:b.stars-a.stars);
+  renderHotels(sorted);
+}
+function clearFilters(){ document.querySelectorAll('.filters-panel input').forEach(i=>{if(i.type==='checkbox')i.checked=true;}); showToast('Filters cleared','info'); }
+function bookHotel(name,price){ showToast(`🏨 ${name} booked! ₹${price.toLocaleString('en-IN')}/night`,'success'); }
+
+window.addEventListener('load', ()=>{ doHotelSearch({preventDefault:()=>{}}); });
+</script>
+</body>
+</html>

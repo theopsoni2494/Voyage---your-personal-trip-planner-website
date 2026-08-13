@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visa — VoyageAI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="loader-overlay" id="pageLoader"><div class="spinner"></div><div class="loader-brand">Voyage<span>AI</span></div></div>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+<nav class="navbar scrolled" id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="logo-icon">✈</div>Voyage<span>AI</span></a>
+  <ul class="nav-links"><li><a href="flights.html">Flights</a></li><li><a href="hotels.html">Hotels</a></li><li><a href="holiday-packages.html">Packages</a></li><li><a href="trains.html">Trains</a></li><li><a href="visa.html" class="active">Visa</a></li><li><a href="cruise.html">Cruise</a></li></ul>
+  <div class="nav-actions"><a href="#" class="btn btn-glass btn-sm">Sign In</a><a href="#" class="btn btn-gold btn-sm">Get Started</a></div>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html">🏠 Home</a><a href="flights.html">✈ Flights</a><a href="hotels.html">🏨 Hotels</a><a href="trains.html">🚂 Trains</a><a href="buses.html">🚌 Buses</a><a href="cabs.html">🚖 Cabs</a><a href="holiday-packages.html">🌴 Packages</a><a href="visa.html">📋 Visa</a><a href="cruise.html">🚢 Cruise</a><a href="travel-insurance.html">🛡 Insurance</a><a href="currency-exchange.html">💱 Currency</a></div>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content container">
+    <p class="section-label">190+ Countries</p>
+    <h1 class="page-hero-title">Visa Assistance</h1>
+    <p class="page-hero-sub">Fast, hassle-free visa processing. Tourist, business & transit visas.</p>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div style="background:var(--navy);padding:var(--sp-xl) 0;">
+  <div class="container"><div class="search-widget"><div class="search-panels"><div class="search-panel active">
+    <form class="search-form-row cols-2" onsubmit="doVisaSearch(event)">
+      <div class="form-group">
+        <label class="form-label" for="vfrom">Your Nationality</label>
+        <select class="form-select" id="vfrom">
+          <option value="IN">🇮🇳 Indian</option><option value="US">🇺🇸 American</option>
+          <option value="GB">🇬🇧 British</option><option value="AE">🇦🇪 Emirati</option>
+          <option value="AU">🇦🇺 Australian</option><option value="CA">🇨🇦 Canadian</option>
+          <option value="SG">🇸🇬 Singaporean</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="vdest">Destination Country</label>
+        <input class="form-input" id="vdest" type="text" placeholder="e.g. Thailand, UAE, USA, Europe…" />
+      </div>
+      <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Check Visa Requirements</button>
+    </form>
+  </div></div></div></div>
+</div>
+
+<!-- POPULAR VISA DESTINATIONS -->
+<section class="section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--sp-2xl);">
+      <p class="section-label">Top Destinations</p>
+      <h2 class="section-title">Popular Visa Categories</h2>
+      <div class="divider-gold center"></div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin-bottom:var(--sp-2xl);">
+      <button class="btn btn-glass" onclick="filterVisa('free',this)" style="background:rgba(52,199,89,.15);color:#4CD964;border-color:rgba(52,199,89,.3);">✓ Visa-Free</button>
+      <button class="btn btn-glass" onclick="filterVisa('on_arrival',this)">Visa on Arrival</button>
+      <button class="btn btn-glass" onclick="filterVisa('evisa',this)">e-Visa</button>
+      <button class="btn btn-glass" onclick="filterVisa('required',this)">Visa Required</button>
+      <button class="btn btn-glass active-btn" onclick="filterVisa('all',this)">All Countries</button>
+    </div>
+
+    <div class="visa-grid" id="visaGrid"><!-- JS populated --></div>
+  </div>
+</section>
+
+<!-- PROCESS STEPS -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--sp-2xl);">
+      <p class="section-label">Simple Process</p>
+      <h2 class="section-title">How It Works</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--sp-xl);">
+      <div class="glass" style="border-radius:var(--r-xl);padding:var(--sp-xl);text-align:center;">
+        <div style="font-size:2rem;margin-bottom:.75rem;">1</div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Select Destination</div>
+        <div style="font-size:.82rem;color:var(--muted);">Choose your nationality and destination country</div>
+      </div>
+      <div class="glass" style="border-radius:var(--r-xl);padding:var(--sp-xl);text-align:center;">
+        <div style="font-size:2rem;margin-bottom:.75rem;">2</div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Upload Documents</div>
+        <div style="font-size:.82rem;color:var(--muted);">Securely upload passport, photos & forms</div>
+      </div>
+      <div class="glass" style="border-radius:var(--r-xl);padding:var(--sp-xl);text-align:center;">
+        <div style="font-size:2rem;margin-bottom:.75rem;">3</div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">We Process</div>
+        <div style="font-size:.82rem;color:var(--muted);">Our experts handle submission & follow-up</div>
+      </div>
+      <div class="glass" style="border-radius:var(--r-xl);padding:var(--sp-xl);text-align:center;">
+        <div style="font-size:2rem;margin-bottom:.75rem;">4</div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Receive Visa</div>
+        <div style="font-size:.82rem;color:var(--muted);">Digital visa delivered to your inbox</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISA DETAIL MODAL -->
+<div class="modal-backdrop" id="visaModal" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:580px;">
+    <div class="modal-header"><h3 class="modal-title" id="visaModalTitle">Visa Information</h3><button class="modal-close" onclick="closeVisaModal()">✕</button></div>
+    <div class="modal-body" id="visaModalBody"></div>
+    <div class="modal-footer"><button class="btn btn-glass" onclick="closeVisaModal()">Close</button><button class="btn btn-gold" id="visaApplyBtn">Apply Now</button></div>
+  </div>
+</div>
+
+<footer class="footer"><div class="container"><p style="font-size:.78rem;color:rgba(255,255,255,.3);text-align:center;">© 2026 VoyageAI. All rights reserved.</p></div></footer>
+<script src="../js/main.js"></script>
+<script>
+const VISA_DATA=[
+  {country:'Thailand',flag:'🇹🇭',type:'on_arrival',img:'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400&q=80',stay:'30 days',processing:'On Arrival',fee:'Free for Indians',validity:'15 days',docs:['Valid Passport (6+ months)','Return ticket','Hotel booking','₹10,000 cash or equiv.'],notes:'Extendable by 30 more days at immigration'},
+  {country:'UAE (Dubai)',flag:'🇦🇪',type:'on_arrival',img:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80',stay:'14–30 days',processing:'1–3 days',fee:'AED 200–500',validity:'60 days from issue',docs:['Passport','Photo','Hotel confirmation','Return ticket','Bank statement'],notes:'e-Visa recommended for faster processing'},
+  {country:'Singapore',flag:'🇸🇬',type:'required',img:'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=400&q=80',stay:'30 days',processing:'3–5 working days',fee:'SGD 30 (~₹1,800)',validity:'30 days single entry',docs:['Passport','Application form','Photo','Bank statement','Travel itinerary'],notes:'Apply minimum 10 days before travel'},
+  {country:'Japan',flag:'🇯🇵',type:'required',img:'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&q=80',stay:'30 days',processing:'5–7 working days',fee:'Free (no charge)',validity:'3 months from issue',docs:['Passport','Detailed itinerary','Bank statements (3 months)','Hotel confirmations','Employment proof'],notes:'Apply through Japanese consulate; high rejection for incomplete docs'},
+  {country:'Maldives',flag:'🇲🇻',type:'free',img:'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=400&q=80',stay:'30 days',processing:'On Arrival',fee:'Free',validity:'30 days extensible',docs:['Valid Passport','Return ticket','Hotel booking proof'],notes:'Automatically granted 30-day free visa on arrival'},
+  {country:'Bali (Indonesia)',flag:'🇮🇩',type:'free',img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=80',stay:'30 days',processing:'On Arrival',fee:'Free',validity:'30 days',docs:['Passport','Return ticket'],notes:'Indians granted 30-day visa-free access as of 2024'},
+  {country:'USA',flag:'🇺🇸',type:'required',img:'https://images.unsplash.com/photo-1485738422979-f5c462d49f74?w=400&q=80',stay:'Up to 180 days',processing:'2–4 months (interview)',fee:'USD 185 (~₹15,400)',validity:'10 years',docs:['DS-160 form','Passport','Photo','Interview appointment','Bank statements','ITR for 3 years'],notes:'Interview required at US Embassy/Consulate. Early appointment recommended.'},
+  {country:'UK',flag:'🇬🇧',type:'required',img:'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&q=80',stay:'Up to 180 days',processing:'3–8 weeks',fee:'GBP 115 (~₹12,000)',validity:'6 months',docs:['Online application','Passport','Biometrics','Bank statements','Travel itinerary','Sponsor letter if applicable'],notes:'Apply at least 3 months before travel'},
+  {country:'Schengen (Europe)',flag:'🇪🇺',type:'required',img:'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&q=80',stay:'90 days in 180',processing:'15–30 days',fee:'€90 (~₹8,100)',validity:'1–5 years',docs:['Application form','Travel insurance','Itinerary','Hotel bookings','Financial proof'],notes:'Apply at the embassy of your primary destination country'},
+  {country:'Australia',flag:'🇦🇺',type:'evisa',img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80',stay:'3 months per visit',processing:'1–4 weeks',fee:'AUD 150 (~₹8,400)',validity:'12 months, multiple entry',docs:['Online application','Passport','Health & character requirements'],notes:'Electronic Travel Authority (eVisitor) available online'},
+  {country:'Sri Lanka',flag:'🇱🇰',type:'evisa',img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80',stay:'30 days',processing:'1–2 days',fee:'USD 20 (~₹1,660)',validity:'30 days extensible',docs:['Online form','Passport','Return ticket'],notes:'ETA must be obtained before travel'},
+  {country:'Malaysia',flag:'🇲🇾',type:'free',img:'https://images.unsplash.com/photo-1508009603885-50cf7c8dd0d5?w=400&q=80',stay:'30 days',processing:'On Arrival',fee:'Free',validity:'30 days',docs:['Passport','Return ticket','Hotel confirmation'],notes:'Free 30-day visa for Indian passport holders'},
+];
+
+function renderVisaCards(data) {
+  const grid=document.getElementById('visaGrid');
+  const typeColors={free:'badge-green',on_arrival:'badge-blue',evisa:'badge-gold',required:'badge-red'};
+  const typeLabels={free:'Visa-Free',on_arrival:'Visa on Arrival',evisa:'e-Visa',required:'Visa Required'};
+  grid.innerHTML=data.map((v,i)=>`
+    <div class="visa-card" style="animation:fadeInUp .4s ${i*.05}s both;" onclick="openVisaModal('${v.country}')">
+      <div class="visa-card-img">
+        <img src="${v.img}" alt="${v.country}" loading="lazy"/>
+        <div class="visa-card-img-overlay"></div>
+        <div class="visa-country-name">${v.flag} ${v.country}</div>
+      </div>
+      <div class="visa-card-body">
+        <span class="badge ${typeColors[v.type]}" style="margin-bottom:.75rem;display:inline-flex;">${typeLabels[v.type]}</span>
+        <div class="visa-info-row"><span class="visa-info-label">Max Stay</span><span class="visa-info-value">${v.stay}</span></div>
+        <div class="visa-info-row"><span class="visa-info-label">Processing</span><span class="visa-info-value">${v.processing}</span></div>
+        <div class="visa-info-row"><span class="visa-info-label">Fee</span><span class="visa-info-value" style="color:var(--gold-lt);">${v.fee}</span></div>
+        <button class="btn btn-glass btn-sm" style="width:100%;margin-top:.75rem;" onclick="event.stopPropagation();openVisaModal('${v.country}')">View Details</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterVisa(type, btn) {
+  document.querySelectorAll('[onclick*="filterVisa"]').forEach(b=>b.className='btn btn-glass');
+  btn.className='btn btn-gold';
+  const filtered = type==='all' ? VISA_DATA : VISA_DATA.filter(v=>v.type===type);
+  renderVisaCards(filtered);
+}
+
+function openVisaModal(country) {
+  const v=VISA_DATA.find(x=>x.country===country); if(!v) return;
+  const typeLabels={free:'Visa-Free',on_arrival:'Visa on Arrival',evisa:'e-Visa',required:'Visa Required'};
+  const typeColors={free:'badge-green',on_arrival:'badge-blue',evisa:'badge-gold',required:'badge-red'};
+  document.getElementById('visaModalTitle').textContent=`${v.flag} ${v.country} Visa`;
+  document.getElementById('visaModalBody').innerHTML=`
+    <img src="${v.img}" alt="${v.country}" style="width:100%;height:160px;object-fit:cover;border-radius:var(--r-lg);margin-bottom:var(--sp-lg);" />
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:var(--sp-lg);">
+      <span class="badge ${typeColors[v.type]}">${typeLabels[v.type]}</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:var(--sp-lg);">
+      <div class="glass" style="border-radius:var(--r-md);padding:.75rem;"><div style="font-size:.7rem;color:var(--muted);font-family:var(--font-ui);">Max Stay</div><div style="font-weight:600;font-family:var(--font-ui);">${v.stay}</div></div>
+      <div class="glass" style="border-radius:var(--r-md);padding:.75rem;"><div style="font-size:.7rem;color:var(--muted);font-family:var(--font-ui);">Processing Time</div><div style="font-weight:600;font-family:var(--font-ui);">${v.processing}</div></div>
+      <div class="glass" style="border-radius:var(--r-md);padding:.75rem;"><div style="font-size:.7rem;color:var(--muted);font-family:var(--font-ui);">Fee</div><div style="font-weight:600;color:var(--gold-lt);font-family:var(--font-ui);">${v.fee}</div></div>
+      <div class="glass" style="border-radius:var(--r-md);padding:.75rem;"><div style="font-size:.7rem;color:var(--muted);font-family:var(--font-ui);">Validity</div><div style="font-weight:600;font-family:var(--font-ui);">${v.validity}</div></div>
+    </div>
+    <h4 style="font-family:var(--font-ui);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;">Required Documents</h4>
+    <ul style="margin-bottom:var(--sp-lg);">${v.docs.map(d=>`<li style="display:flex;align-items:flex-start;gap:.5rem;padding:.3rem 0;font-size:.83rem;color:rgba(255,255,255,.8);font-family:var(--font-ui);"><span style="color:#4CD964;">✓</span>${d}</li>`).join('')}</ul>
+    <div style="padding:.75rem 1rem;background:rgba(255,149,0,.08);border:1px solid rgba(255,149,0,.2);border-radius:var(--r-md);font-size:.82rem;color:rgba(255,255,255,.75);font-family:var(--font-ui);">💡 ${v.notes}</div>
+  `;
+  document.getElementById('visaApplyBtn').onclick=()=>{ closeVisaModal(); showToast(`📋 Visa application for ${v.country} started! Our expert will contact you within 2 hours.`,'success',5000); };
+  document.getElementById('visaModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeVisaModal(){ document.getElementById('visaModal').classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('visaModal').addEventListener('click',e=>{ if(e.target===document.getElementById('visaModal')) closeVisaModal(); });
+
+async function doVisaSearch(e){
+  e.preventDefault();
+  const dest=document.getElementById('vdest').value.toLowerCase();
+  const results = dest ? VISA_DATA.filter(v=>v.country.toLowerCase().includes(dest)) : VISA_DATA;
+  renderVisaCards(results.length ? results : VISA_DATA);
+  if(results.length===1) openVisaModal(results[0].country);
+  else showToast(`Found ${results.length} destination${results.length!==1?'s':''}`,results.length?'info':'error');
+}
+
+window.addEventListener('load',()=>{ renderVisaCards(VISA_DATA); });
+</script>
+</body>
+</html>

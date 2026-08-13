@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buses — VoyageAI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚌</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="loader-overlay" id="pageLoader"><div class="spinner"></div><div class="loader-brand">Voyage<span>AI</span></div></div>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+<nav class="navbar scrolled" id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="logo-icon">✈</div>Voyage<span>AI</span></a>
+  <ul class="nav-links"><li><a href="flights.html">Flights</a></li><li><a href="hotels.html">Hotels</a></li><li><a href="holiday-packages.html">Packages</a></li><li><a href="trains.html">Trains</a></li><li><a href="buses.html" class="active">Buses</a></li></ul>
+  <div class="nav-actions"><a href="#" class="btn btn-glass btn-sm">Sign In</a><a href="#" class="btn btn-gold btn-sm">Get Started</a></div>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html">🏠 Home</a><a href="flights.html">✈ Flights</a><a href="hotels.html">🏨 Hotels</a><a href="trains.html">🚂 Trains</a><a href="buses.html">🚌 Buses</a><a href="cabs.html">🚖 Cabs</a><a href="holiday-packages.html">🌴 Packages</a><a href="visa.html">📋 Visa</a><a href="cruise.html">🚢 Cruise</a><a href="travel-insurance.html">🛡 Insurance</a><a href="currency-exchange.html">💱 Currency</a></div>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content container">
+    <p class="section-label">1000+ Operators</p>
+    <h1 class="page-hero-title">Book Bus Tickets</h1>
+    <p class="page-hero-sub">Sleeper, Volvo, AC & Non-AC buses. Seat selection included.</p>
+  </div>
+</div>
+
+<div style="background:var(--navy);padding:var(--sp-xl) 0;">
+  <div class="container"><div class="search-widget"><div class="search-panels"><div class="search-panel active">
+    <form class="search-form-row cols-3" onsubmit="doBusSearch(event)">
+      <div class="form-group"><label class="form-label" for="bfrom">From City</label><input class="form-input" id="bfrom" type="text" placeholder="e.g. Mumbai, Delhi…" /></div>
+      <div class="form-group"><label class="form-label" for="bto">To City</label><input class="form-input" id="bto" type="text" placeholder="e.g. Pune, Jaipur…" /></div>
+      <div class="form-group"><label class="form-label" for="bdate">Date</label><input class="form-input" id="bdate" type="date" /></div>
+      <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Search Buses</button>
+    </form>
+  </div></div></div></div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="search-layout">
+      <aside class="filters-panel">
+        <div class="filters-title">Filters <span class="filters-clear">Clear All</span></div>
+        <div class="filter-group">
+          <div class="filter-group-label">Bus Type</div>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>AC Sleeper</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>Volvo AC</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>AC Semi-Sleeper</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>Non-AC Sleeper</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>Non-AC Seater</span></label>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-label">Departure Time</div>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>Before 6 AM</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>6 AM – 12 PM</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>12 PM – 6 PM</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>After 6 PM</span></label>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-label">Price Range</div>
+          <input type="range" class="range-slider" min="100" max="3000" value="3000" oninput="document.getElementById('busPriceLabel').textContent='₹'+parseInt(this.value)" />
+          <div class="range-labels"><span>₹100</span><span id="busPriceLabel">₹3,000</span></div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-label">Operators</div>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>RedBus</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>VRL Travels</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>Neeta Tours</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>KSRTC</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>Orange Travels</span></label>
+        </div>
+      </aside>
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-lg);flex-wrap:wrap;gap:.5rem;">
+          <span style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;" id="busResultTitle">Available Buses</span>
+          <div style="display:flex;gap:.5rem;"><button class="trip-type-btn active">Cheapest</button><button class="trip-type-btn">Earliest</button><button class="trip-type-btn">Fastest</button></div>
+        </div>
+        <div id="busResults"><div style="text-align:center;padding:3rem 0;"><div class="spinner" style="margin:0 auto 1rem;"></div><p style="color:var(--muted);font-family:var(--font-ui);">Searching buses…</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><p style="font-size:.78rem;color:rgba(255,255,255,.3);text-align:center;">© 2026 VoyageAI. All rights reserved.</p></div></footer>
+<script src="../js/main.js"></script>
+<script>
+const bd=document.getElementById('bdate'); const tmrw=new Date(); tmrw.setDate(tmrw.getDate()+1);
+if(bd){bd.value=tmrw.toISOString().split('T')[0];bd.min=new Date().toISOString().split('T')[0];}
+
+const BUSES=[
+  {op:'VRL Travels',type:'AC Sleeper',rating:4.2,depart:'21:00',arrive:'06:30+1',duration:'9h 30m',price:899,seats:24,amenities:['AC','USB Charging','Blanket','Water Bottle']},
+  {op:'Orange Travels',type:'Volvo Multi-Axle AC',rating:4.5,depart:'22:30',arrive:'07:00+1',duration:'8h 30m',price:1199,seats:12,amenities:['AC','WiFi','USB Charging','Blanket','Entertainment']},
+  {op:'Neeta Tours',type:'AC Semi-Sleeper',rating:4.1,depart:'20:00',arrive:'05:30+1',duration:'9h 30m',price:750,seats:32,amenities:['AC','Charging Port','Water Bottle']},
+  {op:'KSRTC Airavat',type:'Luxury AC',rating:4.3,depart:'23:00',arrive:'07:00+1',duration:'8h 00m',price:950,seats:18,amenities:['AC','GPS Tracked','CCTV']},
+  {op:'RedBus Express',type:'Non-AC Sleeper',rating:3.8,depart:'18:00',arrive:'04:00+1',duration:'10h 00m',price:450,seats:40,amenities:['USB Charging','Water Bottle']},
+  {op:'SRS Travels',type:'AC Sleeper',rating:4.0,depart:'19:30',arrive:'05:00+1',duration:'9h 30m',price:820,seats:6,amenities:['AC','Charging','Blanket']},
+];
+
+async function doBusSearch(e){
+  e.preventDefault();
+  const from=document.getElementById('bfrom').value||'Mumbai'; const to=document.getElementById('bto').value||'Pune';
+  const res=document.getElementById('busResults');
+  res.innerHTML=`<div style="text-align:center;padding:3rem 0;"><div class="spinner" style="margin:0 auto 1rem;"></div><p style="color:var(--muted);">Finding buses from ${from} to ${to}…</p></div>`;
+  await new Promise(r=>setTimeout(r,1000));
+  document.getElementById('busResultTitle').textContent=`Buses: ${from} → ${to}`;
+  res.innerHTML=BUSES.map((b,i)=>`
+    <div class="result-card" style="animation:fadeInUp .4s ${i*.07}s both;">
+      <div style="font-size:1.8rem;">🚌</div>
+      <div style="flex:1;">
+        <div style="font-weight:700;font-family:var(--font-ui);color:var(--white);margin-bottom:.2rem;">${b.op}</div>
+        <div style="font-size:.78rem;color:var(--gold);font-family:var(--font-ui);margin-bottom:.5rem;">${b.type}</div>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;">${b.amenities.map(a=>`<span style="padding:.15rem .5rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:999px;font-size:.65rem;color:rgba(255,255,255,.6);font-family:var(--font-ui);">${a}</span>`).join('')}</div>
+      </div>
+      <div class="flight-times" style="min-width:180px;">
+        <div><div class="flight-time">${b.depart}</div></div>
+        <div class="flight-duration-line" style="flex:1;"><div class="flight-line"></div><div class="flight-duration">${b.duration}</div></div>
+        <div><div class="flight-time">${b.arrive}</div></div>
+      </div>
+      <div style="text-align:center;min-width:60px;">
+        <div style="font-size:.72rem;color:var(--muted);">Rating</div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;color:var(--gold-lt);">${b.rating}</div>
+        <div style="font-size:.65rem;color:${b.seats<=5?'#FF6B6B':'var(--muted)'};">${b.seats} seats</div>
+      </div>
+      <div class="result-price-block">
+        <div class="result-price-from">from</div>
+        <div class="result-price">₹${b.price}</div>
+        <div class="result-price-per">per seat</div>
+        <button class="btn btn-gold btn-sm" style="margin-top:.5rem;" onclick="bookBus('${b.op}',${b.price})">Book</button>
+      </div>
+    </div>
+  `).join('');
+}
+function bookBus(op,price){ showToast(`🚌 ${op} — Seat booked! ₹${price}`,'success'); }
+window.addEventListener('load',()=>doBusSearch({preventDefault:()=>{}}));
+</script>
+</body>
+</html>

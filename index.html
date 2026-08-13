@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VoyageAI — Premium travel planning. Flights, hotels, trains, cabs, holiday packages, visa, cruise, insurance & currency exchange." />
+  <title>VoyageAI — Discover the World in Style</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈</text></svg>" />
+
+  <!-- Theme & PWA -->
+  <meta name="theme-color" content="#050A18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="VoyageAI — Discover the World in Style" />
+  <meta property="og:description" content="Premium AI-powered travel planning. Flights, hotels, trains, packages, visa & more." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=80" />
+
+  <!-- Preload critical font -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;600&family=DM+Sans:wght@500;600&display=swap" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ── PAGE LOADER ── -->
+<div class="loader-overlay" id="pageLoader">
+  <div class="spinner"></div>
+  <div class="loader-brand">Voyage<span>AI</span></div>
+</div>
+
+<!-- ── TOAST CONTAINER ── -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<!-- ════════════════════════════════
+     NAVBAR
+     ════════════════════════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="index.html" class="nav-logo" aria-label="VoyageAI Home">
+    <div class="logo-icon" aria-hidden="true">✈</div>
+    Voyage<span>AI</span>
+  </a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="pages/flights.html">Flights</a></li>
+    <li><a href="pages/hotels.html">Hotels</a></li>
+    <li><a href="pages/holiday-packages.html">Packages</a></li>
+    <li><a href="pages/trains.html">Trains</a></li>
+    <li><a href="pages/visa.html">Visa</a></li>
+    <li><a href="pages/cruise.html">Cruise</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <a href="#" class="btn btn-glass btn-sm" id="loginBtn">Sign In</a>
+    <a href="#" class="btn btn-gold btn-sm">Get Started</a>
+  </div>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle mobile menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu" role="menu">
+  <a href="pages/flights.html" role="menuitem">✈ Flights</a>
+  <a href="pages/hotels.html" role="menuitem">🏨 Hotels</a>
+  <a href="pages/trains.html" role="menuitem">🚂 Trains</a>
+  <a href="pages/buses.html" role="menuitem">🚌 Buses</a>
+  <a href="pages/cabs.html" role="menuitem">🚖 Cabs</a>
+  <a href="pages/holiday-packages.html" role="menuitem">🌴 Holiday Packages</a>
+  <a href="pages/visa.html" role="menuitem">📋 Visa</a>
+  <a href="pages/cruise.html" role="menuitem">🚢 Cruise</a>
+  <a href="pages/travel-insurance.html" role="menuitem">🛡 Travel Insurance</a>
+  <a href="pages/currency-exchange.html" role="menuitem">💱 Currency Exchange</a>
+  <div style="padding-top:1rem;display:flex;gap:.75rem;flex-wrap:wrap;">
+    <a href="#" class="btn btn-glass" style="flex:1;">Sign In</a>
+    <a href="#" class="btn btn-gold" style="flex:1;">Get Started</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     HERO
+     ════════════════════════════════ -->
+<section class="hero" aria-label="Hero banner">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1920&q=80&auto=format&fit=crop"
+         alt="Beautiful travel destination" loading="eager" />
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
+
+  <div class="container hero-content">
+    <div class="hero-eyebrow anim-fade-up">
+      <span class="dot" aria-hidden="true"></span>
+      Premium Travel Experience
+    </div>
+    <h1 class="hero-title anim-fade-up delay-1">
+      Your World,<br/>
+      <span class="accent">Perfectly Planned</span>
+    </h1>
+    <p class="hero-subtitle anim-fade-up delay-2">
+      From intimate escapes to grand adventures — discover flights, hotels, holiday packages and more, curated for every kind of traveller.
+    </p>
+    <div class="hero-stats anim-fade-up delay-3" aria-label="Key statistics">
+      <div>
+        <span class="hero-stat-num" data-count="2.5M">0</span>
+        <span class="hero-stat-label">Happy Travellers</span>
+      </div>
+      <div>
+        <span class="hero-stat-num" data-count="190">0</span>
+        <span class="hero-stat-label">Countries</span>
+      </div>
+      <div>
+        <span class="hero-stat-num" data-count="500">0</span>
+        <span class="hero-stat-label">Airlines</span>
+      </div>
+      <div>
+        <span class="hero-stat-num" data-count="50000">0</span>
+        <span class="hero-stat-label">Hotels</span>
+      </div>
+    </div>
+    <div class="hero-cta anim-fade-up delay-4">
+      <a href="pages/holiday-packages.html" class="btn btn-gold btn-lg">
+        <span>Explore Packages</span> →
+      </a>
+      <a href="#services" class="btn btn-glass btn-lg">All Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     SEARCH WIDGET
+     ════════════════════════════════ -->
+<div class="search-widget-wrap">
+  <div class="container">
+    <div class="search-widget" role="search" aria-label="Travel search">
+
+      <!-- Tabs -->
+      <div class="search-tabs" role="tablist" aria-label="Search categories">
+        <button class="search-tab active" role="tab" aria-selected="true" data-tab="flights">
+          <span class="tab-icon" aria-hidden="true">✈</span> Flights
+        </button>
+        <button class="search-tab" role="tab" aria-selected="false" data-tab="hotels">
+          <span class="tab-icon" aria-hidden="true">🏨</span> Hotels
+        </button>
+        <button class="search-tab" role="tab" aria-selected="false" data-tab="trains">
+          <span class="tab-icon" aria-hidden="true">🚂</span> Trains
+        </button>
+        <button class="search-tab" role="tab" aria-selected="false" data-tab="buses">
+          <span class="tab-icon" aria-hidden="true">🚌</span> Buses
+        </button>
+        <button class="search-tab" role="tab" aria-selected="false" data-tab="cabs">
+          <span class="tab-icon" aria-hidden="true">🚖</span> Cabs
+        </button>
+        <button class="search-tab" role="tab" aria-selected="false" data-tab="packages">
+          <span class="tab-icon" aria-hidden="true">🌴</span> Packages
+        </button>
+        <button class="search-tab" role="tab" aria-selected="false" data-tab="cruise">
+          <span class="tab-icon" aria-hidden="true">🚢</span> Cruise
+        </button>
+        <button class="search-tab" role="tab" aria-selected="false" data-tab="visa">
+          <span class="tab-icon" aria-hidden="true">📋</span> Visa
+        </button>
+      </div>
+
+      <!-- Panels -->
+      <div class="search-panels">
+
+        <!-- Flights -->
+        <div class="search-panel active" id="panel-flights" role="tabpanel">
+          <div class="trip-type-btns" role="group" aria-label="Trip type">
+            <button class="trip-type-btn active" data-trip="oneway">One Way</button>
+            <button class="trip-type-btn" data-trip="roundtrip">Round Trip</button>
+            <button class="trip-type-btn" data-trip="multicity">Multi-City</button>
+          </div>
+          <form class="search-form-row cols-4" action="pages/flights.html" method="GET" id="flightForm">
+            <div class="form-group">
+              <label class="form-label" for="fl-from">From</label>
+              <input class="form-input" id="fl-from" name="from" type="text" placeholder="City or Airport" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fl-to">To</label>
+              <input class="form-input" id="fl-to" name="to" type="text" placeholder="City or Airport" autocomplete="off" />
+            </div>
+            <!-- swap row, shown only below lg -->
+            <div class="form-group" style="display:none;" id="swapRowMobile">
+              <button type="button" class="btn btn-glass btn-sm" onclick="swapCities()" aria-label="Swap origin and destination" style="width:100%;">⇄ Swap Origin & Destination</button>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fl-depart">Depart</label>
+              <input class="form-input" id="fl-depart" name="depart" type="date" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fl-pax">Travellers &amp; Class</label>
+              <input class="form-input" id="fl-pax" name="pax" type="text" value="1 Adult, Economy" readonly onclick="openPaxModal()" />
+            </div>
+            <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;white-space:nowrap;">
+              Search Flights
+            </button>
+          </form>
+        </div>
+
+        <!-- Hotels -->
+        <div class="search-panel" id="panel-hotels" role="tabpanel">
+          <form class="search-form-row cols-3" action="pages/hotels.html" method="GET">
+            <div class="form-group">
+              <label class="form-label" for="ht-dest">Destination</label>
+              <input class="form-input" id="ht-dest" name="dest" type="text" placeholder="City, area or hotel name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ht-dates">Check-in — Check-out</label>
+              <input class="form-input" id="ht-dates" name="dates" type="text" placeholder="Select dates" onfocus="this.type='date'" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ht-rooms">Rooms &amp; Guests</label>
+              <input class="form-input" id="ht-rooms" name="rooms" type="text" value="1 Room, 2 Adults" readonly />
+            </div>
+            <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Search Hotels</button>
+          </form>
+        </div>
+
+        <!-- Trains -->
+        <div class="search-panel" id="panel-trains" role="tabpanel">
+          <form class="search-form-row cols-3" action="pages/trains.html" method="GET">
+            <div class="form-group">
+              <label class="form-label" for="tr-from">From Station</label>
+              <input class="form-input" id="tr-from" name="from" type="text" placeholder="City or Station" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tr-to">To Station</label>
+              <input class="form-input" id="tr-to" name="to" type="text" placeholder="City or Station" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tr-date">Travel Date</label>
+              <input class="form-input" id="tr-date" name="date" type="date" />
+            </div>
+            <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Search Trains</button>
+          </form>
+        </div>
+
+        <!-- Buses -->
+        <div class="search-panel" id="panel-buses" role="tabpanel">
+          <form class="search-form-row cols-3" action="pages/buses.html" method="GET">
+            <div class="form-group">
+              <label class="form-label" for="bu-from">From</label>
+              <input class="form-input" id="bu-from" name="from" type="text" placeholder="City" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bu-to">To</label>
+              <input class="form-input" id="bu-to" name="to" type="text" placeholder="City" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bu-date">Date</label>
+              <input class="form-input" id="bu-date" name="date" type="date" />
+            </div>
+            <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Search Buses</button>
+          </form>
+        </div>
+
+        <!-- Cabs -->
+        <div class="search-panel" id="panel-cabs" role="tabpanel">
+          <form class="search-form-row cols-2" action="pages/cabs.html" method="GET">
+            <div class="form-group">
+              <label class="form-label" for="cb-pickup">Pickup Location</label>
+              <input class="form-input" id="cb-pickup" name="pickup" type="text" placeholder="Enter pickup address" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cb-drop">Drop Location</label>
+              <input class="form-input" id="cb-drop" name="drop" type="text" placeholder="Enter drop address" />
+            </div>
+            <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Search Cabs</button>
+          </form>
+        </div>
+
+        <!-- Packages -->
+        <div class="search-panel" id="panel-packages" role="tabpanel">
+          <form class="search-form-row cols-3" action="pages/holiday-packages.html" method="GET">
+            <div class="form-group">
+              <label class="form-label" for="pk-dest">Where to?</label>
+              <input class="form-input" id="pk-dest" name="dest" type="text" placeholder="Country, city, or region" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pk-month">Travel Month</label>
+              <select class="form-select" id="pk-month" name="month">
+                <option value="">Any Month</option>
+                <option>January</option><option>February</option><option>March</option>
+                <option>April</option><option>May</option><option>June</option>
+                <option>July</option><option>August</option><option>September</option>
+                <option>October</option><option>November</option><option>December</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pk-budget">Budget per person</label>
+              <select class="form-select" id="pk-budget" name="budget">
+                <option value="">Any Budget</option>
+                <option value="basic">Basic (under ₹25,000)</option>
+                <option value="standard">Standard (₹25K–₹75K)</option>
+                <option value="premium">Premium (₹75K–₹1.5L)</option>
+                <option value="luxury">Luxury (₹1.5L+)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Explore Packages</button>
+          </form>
+        </div>
+
+        <!-- Cruise -->
+        <div class="search-panel" id="panel-cruise" role="tabpanel">
+          <form class="search-form-row cols-3" action="pages/cruise.html" method="GET">
+            <div class="form-group">
+              <label class="form-label" for="cr-from">Departure Port</label>
+              <input class="form-input" id="cr-from" name="from" type="text" placeholder="Mumbai, Goa, Singapore..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cr-dest">Destination</label>
+              <input class="form-input" id="cr-dest" name="dest" type="text" placeholder="Caribbean, Mediterranean..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cr-date">Depart Date</label>
+              <input class="form-input" id="cr-date" name="date" type="date" />
+            </div>
+            <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Search Cruises</button>
+          </form>
+        </div>
+
+        <!-- Visa -->
+        <div class="search-panel" id="panel-visa" role="tabpanel">
+          <form class="search-form-row cols-2" action="pages/visa.html" method="GET">
+            <div class="form-group">
+              <label class="form-label" for="vs-from">Your Nationality</label>
+              <select class="form-select" id="vs-from" name="from">
+                <option value="IN">🇮🇳 Indian</option>
+                <option value="US">🇺🇸 American</option>
+                <option value="GB">🇬🇧 British</option>
+                <option value="AE">🇦🇪 Emirati</option>
+                <option value="AU">🇦🇺 Australian</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="vs-dest">Destination Country</label>
+              <input class="form-input" id="vs-dest" name="dest" type="text" placeholder="e.g. Thailand, UAE, USA..." />
+            </div>
+            <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Check Visa</button>
+          </form>
+        </div>
+
+      </div><!-- /search-panels -->
+    </div><!-- /search-widget -->
+  </div><!-- /container -->
+</div><!-- /search-widget-wrap -->
+
+<!-- ════════════════════════════════
+     TRUST STRIP
+     ════════════════════════════════ -->
+<div class="trust-strip section-dark">
+  <div class="trust-item"><span class="ti">🔒</span> 100% Secure Payments</div>
+  <div class="trust-item"><span class="ti">🏆</span> #1 Rated Travel App</div>
+  <div class="trust-item"><span class="ti">🕐</span> 24/7 Customer Support</div>
+  <div class="trust-item"><span class="ti">✈</span> 500+ Airlines</div>
+  <div class="trust-item"><span class="ti">🏨</span> 50,000+ Hotels</div>
+  <div class="trust-item"><span class="ti">💯</span> Best Price Guarantee</div>
+</div>
+
+<!-- ════════════════════════════════
+     ALL SERVICES
+     ════════════════════════════════ -->
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="text-center" data-reveal>
+      <p class="section-label">Everything You Need</p>
+      <h2 class="section-title" id="services-title">All Travel Services</h2>
+      <p class="section-subtitle" style="margin:0 auto var(--sp-2xl);">
+        One platform for every travel need — from quick getaways to world tours.
+      </p>
+    </div>
+    <div class="services-grid" role="list">
+      <a href="pages/flights.html" class="service-card" role="listitem" data-reveal data-reveal-delay="1">
+        <div class="service-icon icon-flights" aria-hidden="true">✈</div>
+        <div class="service-name">Flights</div>
+        <div class="service-desc">500+ airlines worldwide</div>
+      </a>
+      <a href="pages/hotels.html" class="service-card" role="listitem" data-reveal data-reveal-delay="2">
+        <div class="service-icon icon-hotels" aria-hidden="true">🏨</div>
+        <div class="service-name">Hotels</div>
+        <div class="service-desc">50K+ properties</div>
+      </a>
+      <a href="pages/trains.html" class="service-card" role="listitem" data-reveal data-reveal-delay="1">
+        <div class="service-icon icon-trains" aria-hidden="true">🚂</div>
+        <div class="service-name">Trains</div>
+        <div class="service-desc">IRCTC integrated</div>
+      </a>
+      <a href="pages/buses.html" class="service-card" role="listitem" data-reveal data-reveal-delay="2">
+        <div class="service-icon icon-buses" aria-hidden="true">🚌</div>
+        <div class="service-name">Buses</div>
+        <div class="service-desc">1000+ operators</div>
+      </a>
+      <a href="pages/cabs.html" class="service-card" role="listitem" data-reveal data-reveal-delay="3">
+        <div class="service-icon icon-cabs" aria-hidden="true">🚖</div>
+        <div class="service-name">Cabs</div>
+        <div class="service-desc">Outstation & local</div>
+      </a>
+      <a href="pages/holiday-packages.html" class="service-card" role="listitem" data-reveal data-reveal-delay="1">
+        <div class="service-icon icon-packages" aria-hidden="true">🌴</div>
+        <div class="service-name">Packages</div>
+        <div class="service-desc">Curated holidays</div>
+      </a>
+      <a href="pages/visa.html" class="service-card" role="listitem" data-reveal data-reveal-delay="2">
+        <div class="service-icon icon-visa" aria-hidden="true">📋</div>
+        <div class="service-name">Visa</div>
+        <div class="service-desc">190+ countries</div>
+      </a>
+      <a href="pages/cruise.html" class="service-card" role="listitem" data-reveal data-reveal-delay="3">
+        <div class="service-icon icon-cruise" aria-hidden="true">🚢</div>
+        <div class="service-name">Cruise</div>
+        <div class="service-desc">Luxury ocean voyages</div>
+      </a>
+      <a href="pages/travel-insurance.html" class="service-card" role="listitem" data-reveal data-reveal-delay="1">
+        <div class="service-icon icon-insurance" aria-hidden="true">🛡</div>
+        <div class="service-name">Insurance</div>
+        <div class="service-desc">Comprehensive cover</div>
+      </a>
+      <a href="pages/currency-exchange.html" class="service-card" role="listitem" data-reveal data-reveal-delay="2">
+        <div class="service-icon icon-currency" aria-hidden="true">💱</div>
+        <div class="service-name">Currency</div>
+        <div class="service-desc">Live exchange rates</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     POPULAR DESTINATIONS
+     ════════════════════════════════ -->
+<section class="section section-dark" aria-labelledby="dest-title">
+  <div class="container">
+    <div class="flex justify-between items-center mb-lg" data-reveal>
+      <div>
+        <p class="section-label">Top Picks</p>
+        <h2 class="section-title" id="dest-title">Popular Destinations</h2>
+      </div>
+      <a href="pages/holiday-packages.html" class="btn btn-outline-gold">View All</a>
+    </div>
+    <div class="destinations-grid">
+      <div class="dest-card" data-reveal data-reveal-delay="1" onclick="window.location='pages/holiday-packages.html?dest=Dubai'" tabindex="0" role="button" aria-label="Dubai destination">
+        <img class="dest-img" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80&auto=format&fit=crop" alt="Dubai skyline" loading="lazy" />
+        <div class="dest-gradient" aria-hidden="true"></div>
+        <div class="dest-info">
+          <div class="dest-country">United Arab Emirates</div>
+          <div class="dest-city">Dubai</div>
+          <div class="dest-price">From <strong>₹45,999</strong> / person</div>
+        </div>
+        <div class="dest-badge"><span class="badge badge-gold">Trending</span></div>
+      </div>
+      <div class="dest-card" data-reveal data-reveal-delay="2" onclick="window.location='pages/holiday-packages.html?dest=Maldives'" tabindex="0" role="button" aria-label="Maldives destination">
+        <img class="dest-img" src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80&auto=format&fit=crop" alt="Maldives crystal waters" loading="lazy" />
+        <div class="dest-gradient" aria-hidden="true"></div>
+        <div class="dest-info">
+          <div class="dest-country">Republic of Maldives</div>
+          <div class="dest-city">Maldives</div>
+          <div class="dest-price">From <strong>₹89,999</strong> / person</div>
+        </div>
+        <div class="dest-badge"><span class="badge badge-green">Luxury</span></div>
+      </div>
+      <div class="dest-card" data-reveal data-reveal-delay="3" onclick="window.location='pages/holiday-packages.html?dest=Bali'" tabindex="0" role="button" aria-label="Bali destination">
+        <img class="dest-img" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80&auto=format&fit=crop" alt="Bali rice terraces" loading="lazy" />
+        <div class="dest-gradient" aria-hidden="true"></div>
+        <div class="dest-info">
+          <div class="dest-country">Indonesia</div>
+          <div class="dest-city">Bali</div>
+          <div class="dest-price">From <strong>₹35,999</strong> / person</div>
+        </div>
+        <div class="dest-badge"><span class="badge badge-blue">Popular</span></div>
+      </div>
+      <div class="dest-card" data-reveal data-reveal-delay="1" onclick="window.location='pages/holiday-packages.html?dest=Paris'" tabindex="0" role="button" aria-label="Paris destination">
+        <img class="dest-img" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80&auto=format&fit=crop" alt="Paris Eiffel Tower" loading="lazy" />
+        <div class="dest-gradient" aria-hidden="true"></div>
+        <div class="dest-info">
+          <div class="dest-country">France</div>
+          <div class="dest-city">Paris</div>
+          <div class="dest-price">From <strong>₹1,10,000</strong> / person</div>
+        </div>
+      </div>
+      <div class="dest-card" data-reveal data-reveal-delay="2" onclick="window.location='pages/holiday-packages.html?dest=Singapore'" tabindex="0" role="button" aria-label="Singapore destination">
+        <img class="dest-img" src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80&auto=format&fit=crop" alt="Singapore skyline" loading="lazy" />
+        <div class="dest-gradient" aria-hidden="true"></div>
+        <div class="dest-info">
+          <div class="dest-country">Singapore</div>
+          <div class="dest-city">Singapore</div>
+          <div class="dest-price">From <strong>₹55,999</strong> / person</div>
+        </div>
+        <div class="dest-badge"><span class="badge badge-gold">Hot Deal</span></div>
+      </div>
+      <div class="dest-card" data-reveal data-reveal-delay="3" onclick="window.location='pages/holiday-packages.html?dest=Tokyo'" tabindex="0" role="button" aria-label="Tokyo destination">
+        <img class="dest-img" src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80&auto=format&fit=crop" alt="Tokyo city lights" loading="lazy" />
+        <div class="dest-gradient" aria-hidden="true"></div>
+        <div class="dest-info">
+          <div class="dest-country">Japan</div>
+          <div class="dest-city">Tokyo</div>
+          <div class="dest-price">From <strong>₹95,999</strong> / person</div>
+        </div>
+      </div>
+      <div class="dest-card" data-reveal data-reveal-delay="1" onclick="window.location='pages/holiday-packages.html?dest=Switzerland'" tabindex="0" role="button" aria-label="Switzerland destination">
+        <img class="dest-img" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80&auto=format&fit=crop" alt="Swiss Alps" loading="lazy" />
+        <div class="dest-gradient" aria-hidden="true"></div>
+        <div class="dest-info">
+          <div class="dest-country">Switzerland</div>
+          <div class="dest-city">Zurich & Alps</div>
+          <div class="dest-price">From <strong>₹1,35,000</strong> / person</div>
+        </div>
+        <div class="dest-badge"><span class="badge badge-green">Luxury</span></div>
+      </div>
+      <div class="dest-card" data-reveal data-reveal-delay="2" onclick="window.location='pages/holiday-packages.html?dest=Thailand'" tabindex="0" role="button" aria-label="Thailand destination">
+        <img class="dest-img" src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80&auto=format&fit=crop" alt="Thailand temples" loading="lazy" />
+        <div class="dest-gradient" aria-hidden="true"></div>
+        <div class="dest-info">
+          <div class="dest-country">Thailand</div>
+          <div class="dest-city">Bangkok & Phuket</div>
+          <div class="dest-price">From <strong>₹28,999</strong> / person</div>
+        </div>
+        <div class="dest-badge"><span class="badge badge-blue">Budget Pick</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     FEATURED PACKAGES (PREVIEW)
+     ════════════════════════════════ -->
+<section class="section" aria-labelledby="pkgs-title">
+  <div class="container">
+    <div class="flex justify-between items-center mb-lg" data-reveal>
+      <div>
+        <p class="section-label">Curated For You</p>
+        <h2 class="section-title" id="pkgs-title">Holiday Packages</h2>
+      </div>
+      <a href="pages/holiday-packages.html" class="btn btn-outline-gold">See All Packages</a>
+    </div>
+    <div class="packages-grid">
+
+      <!-- Basic -->
+      <div class="pkg-card" data-reveal data-reveal-delay="1">
+        <div class="pkg-image-wrap">
+          <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80&auto=format&fit=crop" alt="Goa beach" loading="lazy" />
+          <div class="pkg-image-overlay" aria-hidden="true"></div>
+          <span class="pkg-tier-badge tier-basic">Basic</span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-location">Goa, India</div>
+          <div class="pkg-title">Goa Sun & Sand Escape</div>
+          <div class="pkg-meta">
+            <span class="pkg-meta-item">🌙 4 Nights</span>
+            <span class="pkg-meta-item">👥 2 Adults</span>
+            <span class="pkg-meta-item">✈ Flights Incl.</span>
+          </div>
+          <div class="pkg-highlights">
+            <span class="pkg-highlight-tag">Beach Hotel</span>
+            <span class="pkg-highlight-tag">Breakfast</span>
+            <span class="pkg-highlight-tag">Airport Transfer</span>
+            <span class="pkg-highlight-tag">Sightseeing</span>
+          </div>
+          <div class="pkg-footer">
+            <div>
+              <div class="pkg-price-label">Starting from</div>
+              <div class="pkg-price">₹18,999 <span>/person</span></div>
+            </div>
+            <a href="pages/holiday-packages.html" class="btn btn-gold btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Standard -->
+      <div class="pkg-card" data-reveal data-reveal-delay="2">
+        <div class="pkg-image-wrap">
+          <img src="https://images.unsplash.com/photo-1508009603885-50cf7c8dd0d5?w=600&q=80&auto=format&fit=crop" alt="Thailand temples" loading="lazy" />
+          <div class="pkg-image-overlay" aria-hidden="true"></div>
+          <span class="pkg-tier-badge tier-standard">Standard</span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-location">Thailand</div>
+          <div class="pkg-title">Bangkok & Phuket Adventure</div>
+          <div class="pkg-meta">
+            <span class="pkg-meta-item">🌙 6 Nights</span>
+            <span class="pkg-meta-item">👥 2 Adults</span>
+            <span class="pkg-meta-item">✈ Flights Incl.</span>
+          </div>
+          <div class="pkg-highlights">
+            <span class="pkg-highlight-tag">4★ Hotel</span>
+            <span class="pkg-highlight-tag">Breakfast</span>
+            <span class="pkg-highlight-tag">City Tour</span>
+            <span class="pkg-highlight-tag">Island Hopping</span>
+            <span class="pkg-highlight-tag">Visa Assist</span>
+          </div>
+          <div class="pkg-footer">
+            <div>
+              <div class="pkg-price-label">Starting from</div>
+              <div class="pkg-price">₹42,999 <span>/person</span></div>
+            </div>
+            <a href="pages/holiday-packages.html" class="btn btn-gold btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Premium -->
+      <div class="pkg-card" data-reveal data-reveal-delay="3">
+        <div class="pkg-image-wrap">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80&auto=format&fit=crop" alt="Dubai skyline" loading="lazy" />
+          <div class="pkg-image-overlay" aria-hidden="true"></div>
+          <span class="pkg-tier-badge tier-premium">Premium</span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-location">Dubai, UAE</div>
+          <div class="pkg-title">Dubai Luxe City Experience</div>
+          <div class="pkg-meta">
+            <span class="pkg-meta-item">🌙 5 Nights</span>
+            <span class="pkg-meta-item">👥 2 Adults</span>
+            <span class="pkg-meta-item">✈ Business Class</span>
+          </div>
+          <div class="pkg-highlights">
+            <span class="pkg-highlight-tag">5★ Hotel</span>
+            <span class="pkg-highlight-tag">All Meals</span>
+            <span class="pkg-highlight-tag">Desert Safari</span>
+            <span class="pkg-highlight-tag">Burj Khalifa</span>
+            <span class="pkg-highlight-tag">Private Transfer</span>
+          </div>
+          <div class="pkg-footer">
+            <div>
+              <div class="pkg-price-label">Starting from</div>
+              <div class="pkg-price">₹89,999 <span>/person</span></div>
+            </div>
+            <a href="pages/holiday-packages.html" class="btn btn-gold btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Luxury -->
+      <div class="pkg-card" data-reveal data-reveal-delay="1">
+        <div class="pkg-image-wrap">
+          <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80&auto=format&fit=crop" alt="Maldives overwater bungalow" loading="lazy" />
+          <div class="pkg-image-overlay" aria-hidden="true"></div>
+          <span class="pkg-tier-badge tier-luxury">✦ Luxury</span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-location">Maldives</div>
+          <div class="pkg-title">Maldives Overwater Paradise</div>
+          <div class="pkg-meta">
+            <span class="pkg-meta-item">🌙 7 Nights</span>
+            <span class="pkg-meta-item">👥 2 Adults</span>
+            <span class="pkg-meta-item">✈ First Class</span>
+          </div>
+          <div class="pkg-highlights">
+            <span class="pkg-highlight-tag">Overwater Villa</span>
+            <span class="pkg-highlight-tag">All-Inclusive</span>
+            <span class="pkg-highlight-tag">Seaplane Transfer</span>
+            <span class="pkg-highlight-tag">Spa Access</span>
+            <span class="pkg-highlight-tag">Diving</span>
+            <span class="pkg-highlight-tag">Butler Service</span>
+          </div>
+          <div class="pkg-footer">
+            <div>
+              <div class="pkg-price-label">Starting from</div>
+              <div class="pkg-price">₹2,25,000 <span>/person</span></div>
+            </div>
+            <a href="pages/holiday-packages.html" class="btn btn-gold btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Luxury 2 -->
+      <div class="pkg-card" data-reveal data-reveal-delay="2">
+        <div class="pkg-image-wrap">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80&auto=format&fit=crop" alt="Swiss Alps" loading="lazy" />
+          <div class="pkg-image-overlay" aria-hidden="true"></div>
+          <span class="pkg-tier-badge tier-luxury">✦ Luxury</span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-location">Switzerland & France</div>
+          <div class="pkg-title">European Alpine Grand Tour</div>
+          <div class="pkg-meta">
+            <span class="pkg-meta-item">🌙 10 Nights</span>
+            <span class="pkg-meta-item">👥 2 Adults</span>
+            <span class="pkg-meta-item">✈ Business Class</span>
+          </div>
+          <div class="pkg-highlights">
+            <span class="pkg-highlight-tag">5★ Châteaux</span>
+            <span class="pkg-highlight-tag">Fine Dining</span>
+            <span class="pkg-highlight-tag">Private Guide</span>
+            <span class="pkg-highlight-tag">Swiss Rail Pass</span>
+            <span class="pkg-highlight-tag">Chamonix</span>
+          </div>
+          <div class="pkg-footer">
+            <div>
+              <div class="pkg-price-label">Starting from</div>
+              <div class="pkg-price">₹3,50,000 <span>/person</span></div>
+            </div>
+            <a href="pages/holiday-packages.html" class="btn btn-gold btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Premium 2 -->
+      <div class="pkg-card" data-reveal data-reveal-delay="3">
+        <div class="pkg-image-wrap">
+          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80&auto=format&fit=crop" alt="Japan Tokyo" loading="lazy" />
+          <div class="pkg-image-overlay" aria-hidden="true"></div>
+          <span class="pkg-tier-badge tier-premium">Premium</span>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-location">Japan</div>
+          <div class="pkg-title">Cherry Blossom Japan Odyssey</div>
+          <div class="pkg-meta">
+            <span class="pkg-meta-item">🌙 8 Nights</span>
+            <span class="pkg-meta-item">👥 2 Adults</span>
+            <span class="pkg-meta-item">✈ Flights Incl.</span>
+          </div>
+          <div class="pkg-highlights">
+            <span class="pkg-highlight-tag">Ryokan Stay</span>
+            <span class="pkg-highlight-tag">Breakfast</span>
+            <span class="pkg-highlight-tag">JR Pass</span>
+            <span class="pkg-highlight-tag">Kyoto Day Trip</span>
+            <span class="pkg-highlight-tag">Tea Ceremony</span>
+          </div>
+          <div class="pkg-footer">
+            <div>
+              <div class="pkg-price-label">Starting from</div>
+              <div class="pkg-price">₹1,45,000 <span>/person</span></div>
+            </div>
+            <a href="pages/holiday-packages.html" class="btn btn-gold btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     MARQUEE — DESTINATIONS
+     ════════════════════════════════ -->
+<section class="section-sm section-dark" aria-label="Destination highlights">
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="badge badge-gold" style="font-size:.82rem;padding:.4rem 1.1rem;">🌏 Bali</span>
+      <span class="badge badge-blue" style="font-size:.82rem;padding:.4rem 1.1rem;">🗼 Paris</span>
+      <span class="badge badge-green" style="font-size:.82rem;padding:.4rem 1.1rem;">🏝 Maldives</span>
+      <span class="badge badge-gold" style="font-size:.82rem;padding:.4rem 1.1rem;">🏙 Dubai</span>
+      <span class="badge badge-blue" style="font-size:.82rem;padding:.4rem 1.1rem;">🗽 New York</span>
+      <span class="badge badge-green" style="font-size:.82rem;padding:.4rem 1.1rem;">🌸 Tokyo</span>
+      <span class="badge badge-gold" style="font-size:.82rem;padding:.4rem 1.1rem;">🦁 Kenya Safari</span>
+      <span class="badge badge-blue" style="font-size:.82rem;padding:.4rem 1.1rem;">🏔 Swiss Alps</span>
+      <span class="badge badge-green" style="font-size:.82rem;padding:.4rem 1.1rem;">🎭 London</span>
+      <span class="badge badge-gold" style="font-size:.82rem;padding:.4rem 1.1rem;">🦘 Sydney</span>
+      <span class="badge badge-blue" style="font-size:.82rem;padding:.4rem 1.1rem;">🌊 Santorini</span>
+      <span class="badge badge-green" style="font-size:.82rem;padding:.4rem 1.1rem;">🏛 Rome</span>
+      <span class="badge badge-gold" style="font-size:.82rem;padding:.4rem 1.1rem;">🐉 Bali</span>
+      <span class="badge badge-blue" style="font-size:.82rem;padding:.4rem 1.1rem;">🗼 Paris</span>
+      <span class="badge badge-green" style="font-size:.82rem;padding:.4rem 1.1rem;">🏝 Maldives</span>
+      <span class="badge badge-gold" style="font-size:.82rem;padding:.4rem 1.1rem;">🏙 Dubai</span>
+      <span class="badge badge-blue" style="font-size:.82rem;padding:.4rem 1.1rem;">🗽 New York</span>
+      <span class="badge badge-green" style="font-size:.82rem;padding:.4rem 1.1rem;">🌸 Tokyo</span>
+      <span class="badge badge-gold" style="font-size:.82rem;padding:.4rem 1.1rem;">🦁 Kenya Safari</span>
+      <span class="badge badge-blue" style="font-size:.82rem;padding:.4rem 1.1rem;">🏔 Swiss Alps</span>
+      <span class="badge badge-green" style="font-size:.82rem;padding:.4rem 1.1rem;">🎭 London</span>
+      <span class="badge badge-gold" style="font-size:.82rem;padding:.4rem 1.1rem;">🦘 Sydney</span>
+      <span class="badge badge-blue" style="font-size:.82rem;padding:.4rem 1.1rem;">🌊 Santorini</span>
+      <span class="badge badge-green" style="font-size:.82rem;padding:.4rem 1.1rem;">🏛 Rome</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     TESTIMONIALS
+     ════════════════════════════════ -->
+<section class="section" aria-labelledby="testimonials-title">
+  <div class="container">
+    <div class="text-center mb-lg" data-reveal>
+      <p class="section-label">Happy Travellers</p>
+      <h2 class="section-title" id="testimonials-title">What Our Guests Say</h2>
+      <div class="divider-gold center"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card" data-reveal data-reveal-delay="1">
+        <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="testi-text">"VoyageAI made planning our Maldives honeymoon completely effortless. The overwater villa they suggested was beyond our dreams. Every detail was perfect."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">P</div>
+          <div>
+            <div class="testi-name">Priya & Rahul Sharma</div>
+            <div class="testi-trip">Maldives Honeymoon · 7 nights</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card" data-reveal data-reveal-delay="2">
+        <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="testi-text">"The Japan Cherry Blossom package was incredible. The ryokan stays, the bullet train pass, the private guide — truly a premium experience at a fair price."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">A</div>
+          <div>
+            <div class="testi-name">Ananya Krishnan</div>
+            <div class="testi-trip">Japan · 8 nights</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card" data-reveal data-reveal-delay="3">
+        <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="testi-text">"Booking our European tour through VoyageAI was the smartest decision. The 5-star châteaux in Switzerland took my breath away. Will book again for Greece!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">R</div>
+          <div>
+            <div class="testi-name">Rohan Mehta</div>
+            <div class="testi-trip">Switzerland & France · 10 nights</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     NEWSLETTER
+     ════════════════════════════════ -->
+<section class="section-sm" aria-labelledby="newsletter-title">
+  <div class="container-sm">
+    <div class="glass" style="border-radius:var(--r-xl);padding:var(--sp-2xl) var(--sp-3xl);text-align:center;" data-reveal>
+      <p class="section-label">Stay In The Loop</p>
+      <h2 class="section-title" id="newsletter-title">Get Exclusive Travel Deals</h2>
+      <p class="section-subtitle" style="margin:0 auto var(--sp-xl);">Subscribe for early access to flash sales, new destinations and seasonal travel guides.</p>
+      <form class="flex gap-md" style="max-width:480px;margin:0 auto;" onsubmit="handleNewsletterSubmit(event)">
+        <input type="email" class="form-input" placeholder="your@email.com" required aria-label="Email address" style="flex:1;" />
+        <button type="submit" class="btn btn-gold">Subscribe</button>
+      </form>
+      <p style="font-size:.75rem;color:var(--muted);margin-top:var(--sp-md);">No spam, unsubscribe anytime. By subscribing you agree to our Privacy Policy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     FOOTER
+     ════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="font-size:1.4rem;">
+          <div class="logo-icon">✈</div>
+          Voyage<span>AI</span>
+        </a>
+        <p>Your premium AI-powered travel companion. Discover the world with curated experiences from budget escapes to ultra-luxury journeys.</p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+          <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-btn" aria-label="Facebook">👤</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">💼</a>
+        </div>
+        <div class="payment-icons" aria-label="Accepted payment methods">
+          <span class="payment-icon">VISA</span>
+          <span class="payment-icon">MC</span>
+          <span class="payment-icon">AMEX</span>
+          <span class="payment-icon">UPI</span>
+          <span class="payment-icon">PayTM</span>
+          <span class="payment-icon">EMI</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Travel</h4>
+        <ul>
+          <li><a href="pages/flights.html">Flights</a></li>
+          <li><a href="pages/hotels.html">Hotels</a></li>
+          <li><a href="pages/trains.html">Trains</a></li>
+          <li><a href="pages/buses.html">Buses</a></li>
+          <li><a href="pages/cabs.html">Cabs</a></li>
+          <li><a href="pages/cruise.html">Cruise</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Packages</h4>
+        <ul>
+          <li><a href="pages/holiday-packages.html?budget=basic">Basic Packages</a></li>
+          <li><a href="pages/holiday-packages.html?budget=standard">Standard Packages</a></li>
+          <li><a href="pages/holiday-packages.html?budget=premium">Premium Packages</a></li>
+          <li><a href="pages/holiday-packages.html?budget=luxury">Luxury Packages</a></li>
+          <li><a href="pages/holiday-packages.html?type=honeymoon">Honeymoon</a></li>
+          <li><a href="pages/holiday-packages.html?type=family">Family Tours</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="pages/visa.html">Visa Assistance</a></li>
+          <li><a href="pages/travel-insurance.html">Travel Insurance</a></li>
+          <li><a href="pages/currency-exchange.html">Currency Exchange</a></li>
+          <li><a href="#">Airport Transfers</a></li>
+          <li><a href="#">Group Tours</a></li>
+          <li><a href="#">Corporate Travel</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Manage Booking</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+          <li><a href="#">Partner With Us</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 VoyageAI. All rights reserved. Crafted with ❤ for travellers worldwide.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════
+     PAX MODAL
+     ════════════════════════════════ -->
+<div class="modal-backdrop" id="paxModal" aria-modal="true" role="dialog" aria-labelledby="paxModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="paxModalTitle">Travellers &amp; Class</h3>
+      <button class="modal-close" onclick="closePaxModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;flex-direction:column;gap:var(--sp-lg);">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:600;font-family:var(--font-ui);">Adults</div>
+            <div style="font-size:.75rem;color:var(--muted);">12 years and above</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:.75rem;">
+            <button class="btn btn-glass btn-sm" onclick="changePax('adults',-1)" aria-label="Decrease adults">−</button>
+            <span id="adults-count" style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;min-width:20px;text-align:center;">1</span>
+            <button class="btn btn-glass btn-sm" onclick="changePax('adults',1)" aria-label="Increase adults">+</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:600;font-family:var(--font-ui);">Children</div>
+            <div style="font-size:.75rem;color:var(--muted);">2–11 years</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:.75rem;">
+            <button class="btn btn-glass btn-sm" onclick="changePax('children',-1)" aria-label="Decrease children">−</button>
+            <span id="children-count" style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;min-width:20px;text-align:center;">0</span>
+            <button class="btn btn-glass btn-sm" onclick="changePax('children',1)" aria-label="Increase children">+</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:600;font-family:var(--font-ui);">Infants</div>
+            <div style="font-size:.75rem;color:var(--muted);">Under 2 years</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:.75rem;">
+            <button class="btn btn-glass btn-sm" onclick="changePax('infants',-1)" aria-label="Decrease infants">−</button>
+            <span id="infants-count" style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;min-width:20px;text-align:center;">0</span>
+            <button class="btn btn-glass btn-sm" onclick="changePax('infants',1)" aria-label="Increase infants">+</button>
+          </div>
+        </div>
+        <div>
+          <div class="form-label" style="margin-bottom:.5rem;">Cabin Class</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;">
+            <button class="trip-type-btn active" data-class="economy" onclick="selectClass(this,'Economy')">Economy</button>
+            <button class="trip-type-btn" data-class="premium" onclick="selectClass(this,'Premium Economy')">Premium Economy</button>
+            <button class="trip-type-btn" data-class="business" onclick="selectClass(this,'Business')">Business</button>
+            <button class="trip-type-btn" data-class="first" onclick="selectClass(this,'First Class')">First Class</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-glass" onclick="closePaxModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="applyPax()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+</body>
+</html>

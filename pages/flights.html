@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flights — VoyageAI</title>
+  <meta name="description" content="Search flights across 500+ airlines. Best fares, real-time availability." />
+  <meta name="theme-color" content="#050A18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+<div class="loader-overlay" id="pageLoader">
+  <div class="spinner"></div>
+  <div class="loader-brand">Voyage<span>AI</span></div>
+</div>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="logo-icon">✈</div>Voyage<span>AI</span></a>
+  <ul class="nav-links">
+    <li><a href="flights.html" class="active">Flights</a></li>
+    <li><a href="hotels.html">Hotels</a></li>
+    <li><a href="holiday-packages.html">Packages</a></li>
+    <li><a href="trains.html">Trains</a></li>
+    <li><a href="visa.html">Visa</a></li>
+    <li><a href="cruise.html">Cruise</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#" class="btn btn-glass btn-sm">Sign In</a>
+    <a href="#" class="btn btn-gold btn-sm">Get Started</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html">🏠 Home</a>
+  <a href="flights.html">✈ Flights</a>
+  <a href="hotels.html">🏨 Hotels</a>
+  <a href="trains.html">🚂 Trains</a>
+  <a href="buses.html">🚌 Buses</a>
+  <a href="cabs.html">🚖 Cabs</a>
+  <a href="holiday-packages.html">🌴 Packages</a>
+  <a href="visa.html">📋 Visa</a>
+  <a href="cruise.html">🚢 Cruise</a>
+  <a href="travel-insurance.html">🛡 Insurance</a>
+  <a href="currency-exchange.html">💱 Currency</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="page-hero-content container">
+    <p class="section-label">Book Smarter</p>
+    <h1 class="page-hero-title">Find Cheap Flights</h1>
+    <p class="page-hero-sub">Compare prices across 500+ airlines. Best fares guaranteed.</p>
+  </div>
+</div>
+
+<!-- SEARCH WIDGET -->
+<div style="background:var(--navy);padding:var(--sp-xl) 0;">
+  <div class="container">
+    <div class="search-widget">
+      <div class="search-panels">
+        <div class="search-panel active">
+          <div class="trip-type-btns" id="tripTypeBtns">
+            <button class="trip-type-btn active" data-trip="oneway">One Way</button>
+            <button class="trip-type-btn" data-trip="roundtrip">Round Trip</button>
+            <button class="trip-type-btn" data-trip="multicity">Multi-City</button>
+          </div>
+          <form class="search-form-row cols-4" id="flightSearchForm" onsubmit="doFlightSearch(event)">
+            <div class="form-group">
+              <label class="form-label" for="from">From</label>
+              <input class="form-input" id="from" name="from" type="text" placeholder="City or Airport" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="to">To</label>
+              <input class="form-input" id="to" name="to" type="text" placeholder="City or Airport" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <button type="button" class="btn btn-glass btn-sm" onclick="swapF()" aria-label="Swap cities" style="width:100%;margin-top:.1rem;">⇄ Swap</button>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="depart">Depart</label>
+              <input class="form-input" id="depart" name="depart" type="date" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pax">Travellers &amp; Class</label>
+              <input class="form-input" id="pax" name="pax" type="text" value="1 Adult, Economy" readonly onclick="openPaxModal()" />
+            </div>
+            <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Search Flights</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<section class="section">
+  <div class="container">
+    <div class="search-layout">
+
+      <!-- FILTERS -->
+      <aside class="filters-panel" aria-label="Flight filters">
+        <div class="filters-title">
+          Filters
+          <span class="filters-clear" onclick="clearFilters()">Clear All</span>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Stops</div>
+          <label class="filter-checkbox"><input type="checkbox" checked onchange="applyFilters()"><span>Non-stop</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked onchange="applyFilters()"><span>1 Stop</span></label>
+          <label class="filter-checkbox"><input type="checkbox" onchange="applyFilters()"><span>2+ Stops</span></label>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Price Range</div>
+          <input type="range" class="range-slider" id="priceRange" min="1000" max="50000" value="50000" oninput="updatePriceRange(this.value)" />
+          <div class="range-labels"><span>₹1,000</span><span id="priceLabel">₹50,000</span></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Departure Time</div>
+          <label class="filter-checkbox"><input type="checkbox" checked onchange="applyFilters()"><span>Early Morning (12AM–6AM)</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked onchange="applyFilters()"><span>Morning (6AM–12PM)</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked onchange="applyFilters()"><span>Afternoon (12PM–6PM)</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked onchange="applyFilters()"><span>Evening (6PM–12AM)</span></label>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Airlines</div>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>Air India</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>IndiGo</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>SpiceJet</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>Vistara</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>Emirates</span></label>
+          <label class="filter-checkbox"><input type="checkbox" checked><span>Singapore Airlines</span></label>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Cabin Class</div>
+          <label class="filter-checkbox"><input type="radio" name="cabin" checked><span>Economy</span></label>
+          <label class="filter-checkbox"><input type="radio" name="cabin"><span>Premium Economy</span></label>
+          <label class="filter-checkbox"><input type="radio" name="cabin"><span>Business</span></label>
+          <label class="filter-checkbox"><input type="radio" name="cabin"><span>First Class</span></label>
+        </div>
+      </aside>
+
+      <!-- RESULTS -->
+      <div>
+        <!-- Sort bar -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-lg);flex-wrap:wrap;gap:.5rem;">
+          <div>
+            <span style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;">Available Flights</span>
+            <span id="resultCount" style="font-size:.8rem;color:var(--muted);margin-left:.5rem;font-family:var(--font-ui);">Showing results…</span>
+          </div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <button class="trip-type-btn active" onclick="sortResults('price',this)">Cheapest</button>
+            <button class="trip-type-btn" onclick="sortResults('duration',this)">Fastest</button>
+            <button class="trip-type-btn" onclick="sortResults('depart',this)">Earliest</button>
+          </div>
+        </div>
+
+        <!-- Results container -->
+        <div id="flightResults">
+          <div style="text-align:center;padding:3rem 0;">
+            <div class="spinner" style="margin:0 auto 1rem;"></div>
+            <p style="color:var(--muted);font-family:var(--font-ui);">Searching best fares across 500+ airlines…</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:var(--sp-xl);border-bottom:1px solid rgba(255,255,255,0.06);">
+      <a href="../index.html" class="nav-logo"><div class="logo-icon">✈</div>Voyage<span>AI</span></a>
+      <div style="display:flex;gap:var(--sp-md);flex-wrap:wrap;">
+        <a href="flights.html" style="font-size:.82rem;color:var(--muted);">Flights</a>
+        <a href="hotels.html" style="font-size:.82rem;color:var(--muted);">Hotels</a>
+        <a href="holiday-packages.html" style="font-size:.82rem;color:var(--muted);">Packages</a>
+        <a href="visa.html" style="font-size:.82rem;color:var(--muted);">Visa</a>
+        <a href="currency-exchange.html" style="font-size:.82rem;color:var(--muted);">Currency</a>
+      </div>
+    </div>
+    <p style="font-size:.78rem;color:rgba(255,255,255,.3);margin-top:var(--sp-xl);text-align:center;">© 2026 VoyageAI. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- PAX MODAL -->
+<div class="modal-backdrop" id="paxModal" aria-modal="true" role="dialog">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Travellers &amp; Class</h3>
+      <button class="modal-close" onclick="closePaxModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;flex-direction:column;gap:var(--sp-lg);">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-weight:600;font-family:var(--font-ui);">Adults</div><div style="font-size:.75rem;color:var(--muted);">12 years and above</div></div>
+          <div style="display:flex;align-items:center;gap:.75rem;">
+            <button class="btn btn-glass btn-sm" onclick="changePax('adults',-1)">−</button>
+            <span id="adults-count" style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;min-width:20px;text-align:center;">1</span>
+            <button class="btn btn-glass btn-sm" onclick="changePax('adults',1)">+</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-weight:600;font-family:var(--font-ui);">Children</div><div style="font-size:.75rem;color:var(--muted);">2–11 years</div></div>
+          <div style="display:flex;align-items:center;gap:.75rem;">
+            <button class="btn btn-glass btn-sm" onclick="changePax('children',-1)">−</button>
+            <span id="children-count" style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;min-width:20px;text-align:center;">0</span>
+            <button class="btn btn-glass btn-sm" onclick="changePax('children',1)">+</button>
+          </div>
+        </div>
+        <div>
+          <div class="form-label" style="margin-bottom:.5rem;">Cabin Class</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;">
+            <button class="trip-type-btn active" onclick="selectClass(this,'Economy')">Economy</button>
+            <button class="trip-type-btn" onclick="selectClass(this,'Premium Economy')">Premium Economy</button>
+            <button class="trip-type-btn" onclick="selectClass(this,'Business')">Business</button>
+            <button class="trip-type-btn" onclick="selectClass(this,'First Class')">First Class</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-glass" onclick="closePaxModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="applyPax()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+// ── Flight page specific logic ───────────────────────────────
+const params = new URLSearchParams(window.location.search);
+if (params.get('from')) document.getElementById('from').value = params.get('from');
+if (params.get('to'))   document.getElementById('to').value   = params.get('to');
+
+// Set default date
+const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+const dateInput = document.getElementById('depart');
+if (dateInput) { dateInput.value = tomorrow.toISOString().split('T')[0]; dateInput.min = new Date().toISOString().split('T')[0]; }
+
+// Attach autocomplete
+['from','to'].forEach(id => {
+  const input = document.getElementById(id);
+  if (!input) return;
+  const dropdown = document.createElement('div');
+  dropdown.style.cssText = 'position:absolute;top:100%;left:0;right:0;z-index:100;background:rgba(10,22,40,.97);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);margin-top:4px;overflow:hidden;backdrop-filter:blur(20px);box-shadow:0 16px 40px rgba(0,0,0,.5);display:none;';
+  input.parentElement.style.position = 'relative';
+  input.parentElement.appendChild(dropdown);
+  const airports = [
+    {code:'DEL',name:'Delhi',full:'Indira Gandhi Intl',country:'India'},
+    {code:'BOM',name:'Mumbai',full:'Chhatrapati Shivaji Maharaj Intl',country:'India'},
+    {code:'BLR',name:'Bengaluru',full:'Kempegowda Intl',country:'India'},
+    {code:'MAA',name:'Chennai',full:'Chennai Intl',country:'India'},
+    {code:'GOI',name:'Goa',full:'Goa International Airport',country:'India'},
+    {code:'DXB',name:'Dubai',full:'Dubai International',country:'UAE'},
+    {code:'SIN',name:'Singapore',full:'Changi Airport',country:'Singapore'},
+    {code:'BKK',name:'Bangkok',full:'Suvarnabhumi Airport',country:'Thailand'},
+    {code:'LHR',name:'London',full:'Heathrow Airport',country:'UK'},
+    {code:'CDG',name:'Paris',full:'Charles de Gaulle',country:'France'},
+    {code:'NRT',name:'Tokyo',full:'Narita International',country:'Japan'},
+    {code:'JFK',name:'New York',full:'JFK International',country:'USA'},
+    {code:'SYD',name:'Sydney',full:'Kingsford Smith',country:'Australia'},
+    {code:'MLE',name:'Maldives',full:'Velana International',country:'Maldives'},
+  ];
+  let timer;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const q = input.value.toLowerCase();
+      if (!q) { dropdown.style.display='none'; return; }
+      const results = airports.filter(a => a.name.toLowerCase().includes(q) || a.code.toLowerCase().includes(q) || a.country.toLowerCase().includes(q)).slice(0,6);
+      if (!results.length) { dropdown.style.display='none'; return; }
+      dropdown.innerHTML = results.map(r => `<div class="ac-item" data-val="${r.name} (${r.code})" style="padding:.75rem 1rem;cursor:pointer;display:flex;align-items:center;gap:.75rem;border-bottom:1px solid rgba(255,255,255,.05);font-family:var(--font-ui);">
+        <span style="font-size:1rem;">✈</span>
+        <div><div style="font-size:.88rem;font-weight:600;color:#fff;">${r.name} <span style="color:var(--gold);font-size:.8rem;">${r.code}</span></div>
+        <div style="font-size:.72rem;color:var(--muted);">${r.full} · ${r.country}</div></div>
+      </div>`).join('');
+      dropdown.querySelectorAll('.ac-item').forEach(item => {
+        item.addEventListener('mouseenter', () => item.style.background='rgba(255,255,255,.07)');
+        item.addEventListener('mouseleave', () => item.style.background='');
+        item.addEventListener('click', () => { input.value=item.dataset.val; dropdown.style.display='none'; });
+      });
+      dropdown.style.display='block';
+    }, 200);
+  });
+  document.addEventListener('click', e => { if (!input.parentElement.contains(e.target)) dropdown.style.display='none'; });
+});
+
+// Trip type toggle
+document.getElementById('tripTypeBtns').addEventListener('click', e => {
+  const btn = e.target.closest('.trip-type-btn');
+  if (!btn) return;
+  document.querySelectorAll('#tripTypeBtns .trip-type-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+});
+
+function swapF(){ const f=document.getElementById('from'),t=document.getElementById('to'); [f.value,t.value]=[t.value,f.value]; }
+let allFlights = [];
+
+async function doFlightSearch(e) {
+  e.preventDefault();
+  const from = document.getElementById('from').value || 'DEL';
+  const to   = document.getElementById('to').value   || 'DXB';
+  const resultsDiv = document.getElementById('flightResults');
+  const countEl    = document.getElementById('resultCount');
+
+  resultsDiv.innerHTML = `<div style="text-align:center;padding:3rem 0;"><div class="spinner" style="margin:0 auto 1rem;"></div><p style="color:var(--muted);font-family:var(--font-ui);">Searching 500+ airlines for the best fares…</p></div>`;
+  countEl.textContent = '';
+
+  await new Promise(r => setTimeout(r, 1400));
+
+  const airlines = [
+    {code:'AI',name:'Air India',emoji:'🔴'},
+    {code:'6E',name:'IndiGo',emoji:'🔵'},
+    {code:'SG',name:'SpiceJet',emoji:'🟠'},
+    {code:'UK',name:'Vistara',emoji:'🟣'},
+    {code:'IX',name:'Air India Express',emoji:'🔴'},
+    {code:'EK',name:'Emirates',emoji:'🟡'},
+    {code:'SQ',name:'Singapore Airlines',emoji:'⚪'},
+    {code:'EY',name:'Etihad Airways',emoji:'🟤'},
+  ];
+
+  const base = Math.floor(Math.random()*8000)+3500;
+  allFlights = airlines.map((al,i) => {
+    const dHour = 5 + i*2; const dMin = [0,30,15,45,10,20,5,50][i];
+    const dur = 90 + i*25;
+    const aHour = dHour + Math.floor((dMin+dur)/60); const aMin = (dMin+dur)%60;
+    return {
+      airline: al, flightNo: `${al.code}${Math.floor(Math.random()*900)+100}`,
+      depart: `${String(dHour).padStart(2,'0')}:${String(dMin).padStart(2,'0')}`,
+      arrive: `${String(aHour).padStart(2,'0')}:${String(aMin).padStart(2,'0')}`,
+      duration: `${Math.floor(dur/60)}h ${dur%60}m`,
+      stops: i < 4 ? 'Non-stop' : '1 Stop',
+      price: base + i*750 + Math.floor(Math.random()*500),
+      seats: Math.floor(Math.random()*8)+1,
+    };
+  });
+
+  renderFlights(allFlights, from, to);
+}
+
+function renderFlights(flights, from, to) {
+  const resultsDiv = document.getElementById('flightResults');
+  const countEl    = document.getElementById('resultCount');
+  if (!flights.length) {
+    resultsDiv.innerHTML = '<div style="text-align:center;padding:3rem;color:var(--muted);font-family:var(--font-ui);">No flights found. Try different dates or airports.</div>';
+    return;
+  }
+  countEl.textContent = `${flights.length} flights found`;
+  resultsDiv.innerHTML = flights.map((f,i) => `
+    <div class="result-card" style="animation:fadeInUp .5s ${i*.07}s both;">
+      <div class="flight-airline-logo" title="${f.airline.name}">${f.airline.emoji}</div>
+      <div style="min-width:120px;">
+        <div style="font-size:.72rem;color:var(--muted);font-family:var(--font-ui);">${f.airline.name}</div>
+        <div style="font-size:.78rem;color:var(--gold);font-family:var(--font-ui);font-weight:600;">${f.flightNo}</div>
+      </div>
+      <div class="flight-times" style="flex:1;">
+        <div>
+          <div class="flight-time">${f.depart}</div>
+          <div class="flight-iata">${(from.match(/\(([^)]+)\)/)||[,'???'])[1]}</div>
+        </div>
+        <div class="flight-duration-line">
+          <div class="flight-line"></div>
+          <div class="flight-duration">${f.duration}</div>
+          <div class="flight-stops" style="color:${f.stops==='Non-stop'?'#4CD964':'#FFB347'}">${f.stops}</div>
+        </div>
+        <div>
+          <div class="flight-time">${f.arrive}</div>
+          <div class="flight-iata">${(to.match(/\(([^)]+)\)/)||[,'???'])[1]}</div>
+        </div>
+      </div>
+      <div style="font-size:.72rem;color:${f.seats<=3?'#FF6B6B':'var(--muted)'};font-family:var(--font-ui);text-align:center;">
+        ${f.seats} seat${f.seats>1?'s':''} left
+      </div>
+      <div class="result-price-block">
+        <div class="result-price-from">from</div>
+        <div class="result-price">₹${f.price.toLocaleString('en-IN')}</div>
+        <div class="result-price-per">per person</div>
+        <button class="btn btn-gold btn-sm" style="margin-top:.5rem;" onclick="bookFlight('${f.flightNo}',${f.price})">Book</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function sortResults(by, btn) {
+  document.querySelectorAll('.trip-type-btn').forEach(b=>{
+    if(b.closest('.filters-panel')||b.closest('#tripTypeBtns')) return;
+    b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  const sorted = [...allFlights].sort((a,b) => by==='price' ? a.price-b.price : by==='duration' ? a.duration.localeCompare(b.duration) : a.depart.localeCompare(b.depart));
+  const from = document.getElementById('from').value;
+  const to   = document.getElementById('to').value;
+  renderFlights(sorted, from, to);
+}
+
+function updatePriceRange(val) {
+  document.getElementById('priceLabel').textContent = '₹'+parseInt(val).toLocaleString('en-IN');
+}
+
+function applyFilters() { /* Extend with real filter logic */ }
+function clearFilters() {
+  document.querySelectorAll('.filters-panel input[type=checkbox]').forEach(cb => cb.checked=true);
+  document.querySelectorAll('.filters-panel input[type=range]').forEach(r => { r.value=r.max; updatePriceRange(r.value); });
+  showToast('Filters cleared', 'info');
+}
+
+function bookFlight(flightNo, price) {
+  showToast(`✈ Flight ${flightNo} added to cart! Total: ₹${price.toLocaleString('en-IN')}`, 'success');
+}
+
+// Auto-search on page load if params exist
+window.addEventListener('load', () => {
+  const p = new URLSearchParams(window.location.search);
+  if (p.get('from') && p.get('to')) {
+    setTimeout(() => document.getElementById('flightSearchForm').dispatchEvent(new Event('submit', {cancelable:true})), 800);
+  } else {
+    doFlightSearch({ preventDefault:()=>{} });
+  }
+});
+</script>
+</body>
+</html>

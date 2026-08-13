@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Exchange — VoyageAI</title>
+  <meta name="description" content="Live currency exchange rates. Convert, buy or sell foreign currency at best rates." />
+  <meta name="theme-color" content="#050A18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💱</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="loader-overlay" id="pageLoader"><div class="spinner"></div><div class="loader-brand">Voyage<span>AI</span></div></div>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+<nav class="navbar scrolled" id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="logo-icon">✈</div>Voyage<span>AI</span></a>
+  <ul class="nav-links"><li><a href="flights.html">Flights</a></li><li><a href="hotels.html">Hotels</a></li><li><a href="holiday-packages.html">Packages</a></li><li><a href="visa.html">Visa</a></li><li><a href="cruise.html">Cruise</a></li><li><a href="currency-exchange.html" class="active">Currency</a></li></ul>
+  <div class="nav-actions"><a href="#" class="btn btn-glass btn-sm">Sign In</a><a href="#" class="btn btn-gold btn-sm">Get Started</a></div>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html">🏠 Home</a><a href="flights.html">✈ Flights</a><a href="hotels.html">🏨 Hotels</a><a href="trains.html">🚂 Trains</a><a href="buses.html">🚌 Buses</a><a href="cabs.html">🚖 Cabs</a><a href="holiday-packages.html">🌴 Packages</a><a href="visa.html">📋 Visa</a><a href="cruise.html">🚢 Cruise</a><a href="travel-insurance.html">🛡 Insurance</a><a href="currency-exchange.html">💱 Currency</a></div>
+
+<div class="page-hero">
+  <div class="page-hero-bg" style="background:radial-gradient(ellipse at center,rgba(201,168,76,.15) 0%,transparent 70%);"></div>
+  <div class="page-hero-content container">
+    <p class="section-label">Live Exchange Rates</p>
+    <h1 class="page-hero-title">Currency Exchange</h1>
+    <p class="page-hero-sub">Best rates guaranteed. Home delivery available in 100+ cities.</p>
+  </div>
+</div>
+
+<!-- CONVERTER -->
+<section class="section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--sp-2xl);">
+      <p class="section-label">Currency Converter</p>
+      <h2 class="section-title">Live Exchange Rates</h2>
+      <div id="lastUpdated" style="font-size:.75rem;color:var(--muted);font-family:var(--font-ui);margin-top:.5rem;"></div>
+    </div>
+
+    <div class="currency-converter">
+      <div class="currency-row">
+        <div class="form-group">
+          <label class="form-label" for="fromAmount">You Send</label>
+          <input class="form-input" id="fromAmount" type="number" value="10000" min="1" oninput="convertCurrency()" style="font-size:1.4rem;font-family:var(--font-serif);font-weight:700;" />
+          <select class="form-select" id="fromCurrency" onchange="convertCurrency()" style="margin-top:.5rem;">
+            <option value="INR">🇮🇳 INR — Indian Rupee</option>
+            <option value="USD">🇺🇸 USD — US Dollar</option>
+            <option value="EUR">🇪🇺 EUR — Euro</option>
+            <option value="GBP">🇬🇧 GBP — British Pound</option>
+            <option value="AED">🇦🇪 AED — UAE Dirham</option>
+            <option value="SGD">🇸🇬 SGD — Singapore Dollar</option>
+            <option value="AUD">🇦🇺 AUD — Australian Dollar</option>
+          </select>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:1rem;gap:.5rem;">
+          <button onclick="swapCurrencies()" style="width:48px;height:48px;border-radius:50%;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);color:var(--gold);font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;" aria-label="Swap currencies">⇄</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">You Receive</label>
+          <div id="toAmount" style="padding:.85rem 1rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:var(--r-md);font-family:var(--font-serif);font-size:1.4rem;font-weight:700;color:var(--gold-lt);min-height:52px;display:flex;align-items:center;">—</div>
+          <select class="form-select" id="toCurrency" onchange="convertCurrency()" style="margin-top:.5rem;">
+            <option value="USD">🇺🇸 USD — US Dollar</option>
+            <option value="EUR">🇪🇺 EUR — Euro</option>
+            <option value="GBP">🇬🇧 GBP — British Pound</option>
+            <option value="AED">🇦🇪 AED — UAE Dirham</option>
+            <option value="SGD">🇸🇬 SGD — Singapore Dollar</option>
+            <option value="THB">🇹🇭 THB — Thai Baht</option>
+            <option value="JPY">🇯🇵 JPY — Japanese Yen</option>
+            <option value="AUD">🇦🇺 AUD — Australian Dollar</option>
+            <option value="CAD">🇨🇦 CAD — Canadian Dollar</option>
+            <option value="CHF">🇨🇭 CHF — Swiss Franc</option>
+            <option value="INR">🇮🇳 INR — Indian Rupee</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="currency-rate-display" id="rateDisplay">
+        <div class="rate" id="rateValue">Loading rates…</div>
+        <div class="pair" id="ratePair"></div>
+      </div>
+
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin-top:var(--sp-xl);">
+        <button class="btn btn-gold" onclick="orderForex()">Order Foreign Currency</button>
+        <button class="btn btn-glass" onclick="setAmount(50000)">₹50,000</button>
+        <button class="btn btn-glass" onclick="setAmount(100000)">₹1,00,000</button>
+        <button class="btn btn-glass" onclick="setAmount(500000)">₹5,00,000</button>
+      </div>
+    </div>
+
+    <!-- LIVE RATES TABLE -->
+    <div style="margin-top:var(--sp-3xl);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-xl);flex-wrap:wrap;gap:1rem;">
+        <div><p class="section-label">Live Market Rates</p><h2 class="section-title" style="font-size:1.8rem;">INR Exchange Rates</h2></div>
+        <div style="display:flex;gap:.5rem;align-items:center;">
+          <div id="apiStatus" style="display:flex;align-items:center;gap:.5rem;font-size:.75rem;font-family:var(--font-ui);color:var(--muted);">
+            <span style="width:8px;height:8px;border-radius:50%;background:#4CD964;display:inline-block;"></span> Live
+          </div>
+          <button class="btn btn-glass btn-sm" onclick="refreshRates()">↻ Refresh</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="exchange-rates-table" id="ratesTable">
+          <thead><tr><th>From</th><th>To</th><th>Rate</th><th>Change</th><th>Best for Travel</th></tr></thead>
+          <tbody id="live-rate-display">
+            <tr><td colspan="5" style="text-align:center;padding:2rem;"><div class="spinner" style="margin:0 auto .75rem;"></div>Loading live rates…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOREX SERVICES -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--sp-2xl);"><p class="section-label">Our Services</p><h2 class="section-title">Forex Services</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--sp-xl);">
+      <div class="service-card"><div class="service-icon icon-currency">💵</div><div class="service-name">Buy Foreign Currency</div><div class="service-desc">Best rates, home delivery</div></div>
+      <div class="service-card"><div class="service-icon icon-flights">💳</div><div class="service-name">Forex Card</div><div class="service-desc">Multi-currency prepaid card</div></div>
+      <div class="service-card"><div class="service-icon icon-hotels">🔄</div><div class="service-name">Sell Currency</div><div class="service-desc">Sell leftover forex at best rates</div></div>
+      <div class="service-card"><div class="service-icon icon-insurance">📤</div><div class="service-name">Wire Transfer</div><div class="service-desc">International money transfer</div></div>
+      <div class="service-card"><div class="service-icon icon-packages">🏦</div><div class="service-name">Travellers Cheque</div><div class="service-desc">Secure travel money</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><p style="font-size:.78rem;color:rgba(255,255,255,.3);text-align:center;">© 2026 VoyageAI. All rights reserved. Rates are indicative; actual rates may vary.</p></div></footer>
+<script src="../js/main.js"></script>
+<script>
+// Fallback rates (INR base, will be overridden by live API)
+const FALLBACK_RATES = {
+  INR:1, USD:0.01199, EUR:0.01111, GBP:0.00947, AED:0.04404,
+  SGD:0.01620, THB:0.41890, JPY:1.82430, AUD:0.01860,
+  CAD:0.01630, CHF:0.01080, NZD:0.02020, MYR:0.05610,
+  HKD:0.09380, ZAR:0.22000, BHD:0.00452, KWD:0.00368,
+};
+
+let liveRates = {...FALLBACK_RATES};
+let ratesLoaded = false;
+
+const CURRENCY_INFO = {
+  INR:{flag:'🇮🇳',name:'Indian Rupee',best:'Travel'},
+  USD:{flag:'🇺🇸',name:'US Dollar',best:'USA, Caribbean'},
+  EUR:{flag:'🇪🇺',name:'Euro',best:'Europe (27 countries)'},
+  GBP:{flag:'🇬🇧',name:'British Pound',best:'United Kingdom'},
+  AED:{flag:'🇦🇪',name:'UAE Dirham',best:'Dubai & UAE'},
+  SGD:{flag:'🇸🇬',name:'Singapore Dollar',best:'Singapore, Malaysia'},
+  THB:{flag:'🇹🇭',name:'Thai Baht',best:'Thailand'},
+  JPY:{flag:'🇯🇵',name:'Japanese Yen',best:'Japan'},
+  AUD:{flag:'🇦🇺',name:'Australian Dollar',best:'Australia, NZ'},
+  CAD:{flag:'🇨🇦',name:'Canadian Dollar',best:'Canada'},
+  CHF:{flag:'🇨🇭',name:'Swiss Franc',best:'Switzerland'},
+  NZD:{flag:'🇳🇿',name:'New Zealand Dollar',best:'New Zealand'},
+};
+
+async function loadRates(base='INR') {
+  try {
+    const res = await fetch(`https://open.er-api.com/v6/latest/${base}`);
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    if (data.result !== 'success') throw new Error('Bad response');
+    liveRates = data.rates;
+    ratesLoaded = true;
+    document.getElementById('lastUpdated').textContent = `Rates updated: ${new Date(data.time_last_update_unix*1000).toLocaleString('en-IN')} · Source: Open Exchange Rates`;
+    document.getElementById('apiStatus').innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:#4CD964;display:inline-block;"></span> Live';
+    renderRatesTable(data.rates);
+    convertCurrency();
+  } catch(err) {
+    document.getElementById('apiStatus').innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:#FFB347;display:inline-block;"></span> Cached';
+    document.getElementById('lastUpdated').textContent = 'Using cached rates · Live rates temporarily unavailable';
+    renderRatesTable(null);
+    convertCurrency();
+  }
+}
+
+function renderRatesTable(rates) {
+  const body = document.getElementById('live-rate-display');
+  const currencies = ['USD','EUR','GBP','AED','SGD','THB','JPY','AUD','CAD','CHF','NZD','MYR','HKD','ZAR'];
+  const changes = ['-0.12%','+0.08%','-0.05%','+0.02%','+0.15%','-0.22%','+0.31%','-0.08%','+0.05%','-0.11%','+0.18%','+0.09%','-0.04%','+0.25%'];
+  body.innerHTML = currencies.map((cur, i) => {
+    const rate = rates ? (rates[cur] || FALLBACK_RATES[cur]) : FALLBACK_RATES[cur];
+    const info = CURRENCY_INFO[cur] || {flag:'🌐',name:cur,best:''};
+    const change = changes[i];
+    const isUp = change.startsWith('+');
+    const fmt = rate < 0.01 ? rate.toFixed(5) : rate < 1 ? rate.toFixed(4) : rate.toFixed(2);
+    return `<tr>
+      <td><strong style="color:var(--gold);">INR</strong></td>
+      <td>${info.flag} <strong>${cur}</strong> <span style="font-size:.72rem;color:var(--muted);">${info.name}</span></td>
+      <td><strong style="color:var(--white);">${fmt}</strong></td>
+      <td class="${isUp?'rate-change-up':'rate-change-down'}">${change}</td>
+      <td style="font-size:.75rem;color:var(--muted);">${info.best||'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function convertCurrency() {
+  const amount = parseFloat(document.getElementById('fromAmount').value) || 0;
+  const from   = document.getElementById('fromCurrency').value;
+  const to     = document.getElementById('toCurrency').value;
+  const toAmountEl = document.getElementById('toAmount');
+  const rateValEl  = document.getElementById('rateValue');
+  const ratePairEl = document.getElementById('ratePair');
+
+  if (!amount) { toAmountEl.textContent = '—'; return; }
+
+  // Convert via INR base
+  const fromRate = liveRates[from] || FALLBACK_RATES[from] || 1;
+  const toRate   = liveRates[to]   || FALLBACK_RATES[to]   || 1;
+  const inINR = from === 'INR' ? amount : amount / (liveRates['INR'] / fromRate || 1);
+  const result = from === 'INR' ? amount * toRate : (amount / fromRate) * toRate;
+  const displayResult = result < 0.01 ? result.toFixed(5) : result < 100 ? result.toFixed(2) : Math.round(result).toLocaleString('en-IN');
+  const rate = from === 'INR' ? toRate : toRate / fromRate;
+
+  toAmountEl.textContent = displayResult;
+  rateValEl.textContent = `1 ${from} = ${rate.toFixed(4)} ${to}`;
+  ratePairEl.textContent = `Indicative rate · Best for travel money`;
+}
+
+function swapCurrencies() {
+  const fromSel = document.getElementById('fromCurrency');
+  const toSel   = document.getElementById('toCurrency');
+  const fromOpts = [...fromSel.options].map(o=>o.value);
+  const toOpts   = [...toSel.options].map(o=>o.value);
+  const fromVal  = fromSel.value;
+  const toVal    = toSel.value;
+  if (fromOpts.includes(toVal)) fromSel.value = toVal;
+  if (toOpts.includes(fromVal)) toSel.value   = fromVal;
+  convertCurrency();
+}
+
+function setAmount(val) {
+  document.getElementById('fromAmount').value = val;
+  convertCurrency();
+}
+
+function refreshRates() {
+  const btn = event.target; btn.innerHTML = '↻ Refreshing…'; btn.disabled = true;
+  loadRates('INR').finally(() => { btn.innerHTML = '↻ Refresh'; btn.disabled = false; showToast('Rates refreshed!','success'); });
+}
+
+function orderForex() {
+  const amount  = document.getElementById('fromAmount').value;
+  const from    = document.getElementById('fromCurrency').value;
+  const to      = document.getElementById('toCurrency').value;
+  const receive = document.getElementById('toAmount').textContent;
+  showToast(`💱 Forex order placed! ${amount} ${from} → ${receive} ${to}. Delivery within 24 hrs.`,'success',5000);
+}
+
+window.addEventListener('load', () => {
+  renderRatesTable(null); // show fallback immediately
+  convertCurrency();
+  loadRates('INR');       // then try live
+});
+</script>
+</body>
+</html>

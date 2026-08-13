@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cruise — VoyageAI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚢</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="loader-overlay" id="pageLoader"><div class="spinner"></div><div class="loader-brand">Voyage<span>AI</span></div></div>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+<nav class="navbar scrolled" id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="logo-icon">✈</div>Voyage<span>AI</span></a>
+  <ul class="nav-links"><li><a href="flights.html">Flights</a></li><li><a href="hotels.html">Hotels</a></li><li><a href="holiday-packages.html">Packages</a></li><li><a href="trains.html">Trains</a></li><li><a href="visa.html">Visa</a></li><li><a href="cruise.html" class="active">Cruise</a></li></ul>
+  <div class="nav-actions"><a href="#" class="btn btn-glass btn-sm">Sign In</a><a href="#" class="btn btn-gold btn-sm">Get Started</a></div>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html">🏠 Home</a><a href="flights.html">✈ Flights</a><a href="hotels.html">🏨 Hotels</a><a href="trains.html">🚂 Trains</a><a href="buses.html">🚌 Buses</a><a href="cabs.html">🚖 Cabs</a><a href="holiday-packages.html">🌴 Packages</a><a href="visa.html">📋 Visa</a><a href="cruise.html">🚢 Cruise</a><a href="travel-insurance.html">🛡 Insurance</a><a href="currency-exchange.html">💱 Currency</a></div>
+
+<div class="page-hero" style="padding-bottom:80px;">
+  <div class="page-hero-bg" style="background:radial-gradient(ellipse at center,rgba(0,100,200,.3) 0%,transparent 70%);"></div>
+  <div class="page-hero-content container">
+    <p class="section-label">Sail in Luxury</p>
+    <h1 class="page-hero-title">Ocean Cruises</h1>
+    <p class="page-hero-sub">From Arabian Sea weekend cruises to world-class luxury ocean voyages.</p>
+  </div>
+</div>
+
+<div style="background:var(--navy);padding:var(--sp-xl) 0;">
+  <div class="container"><div class="search-widget"><div class="search-panels"><div class="search-panel active">
+    <form class="search-form-row cols-4" onsubmit="doCruiseSearch(event)">
+      <div class="form-group"><label class="form-label" for="crfrom">Departure Port</label>
+        <select class="form-select" id="crfrom">
+          <option>Mumbai</option><option>Goa</option><option>Kochi</option>
+          <option>Singapore</option><option>Dubai</option><option>Barcelona</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label" for="crdest">Destination</label>
+        <select class="form-select" id="crdest">
+          <option>Any Destination</option><option>Indian Ocean</option>
+          <option>Arabian Sea</option><option>Mediterranean</option>
+          <option>Caribbean</option><option>Norwegian Fjords</option>
+          <option>South East Asia</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label" for="crdate">Departure Date</label><input class="form-input" id="crdate" type="date" /></div>
+      <div class="form-group"><label class="form-label" for="crguests">Guests</label>
+        <select class="form-select" id="crguests"><option>2 Adults</option><option>2 Adults + 1 Child</option><option>4 Adults</option><option>Family (5+)</option></select>
+      </div>
+      <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Search Cruises</button>
+    </form>
+  </div></div></div></div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-2xl);flex-wrap:wrap;gap:1rem;">
+      <div><p class="section-label">Featured Voyages</p><h2 class="section-title">Cruise Packages</h2></div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <button class="trip-type-btn active">All</button>
+        <button class="trip-type-btn">Weekend</button>
+        <button class="trip-type-btn">7–14 Nights</button>
+        <button class="trip-type-btn">World Cruise</button>
+      </div>
+    </div>
+    <div class="cruise-grid" id="cruiseGrid"><!-- JS populated --></div>
+  </div>
+</section>
+
+<!-- CABIN TYPES -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--sp-2xl);"><p class="section-label">Accommodations</p><h2 class="section-title">Cabin Types</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--sp-lg);">
+      <div class="glass" style="border-radius:var(--r-xl);padding:var(--sp-xl);text-align:center;">
+        <div style="font-size:2rem;margin-bottom:.75rem;">🛋</div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Interior Cabin</div>
+        <div style="font-size:.82rem;color:var(--muted);margin-bottom:var(--sp-md);">No window, comfortable & affordable</div>
+        <div style="font-family:var(--font-serif);font-size:1.3rem;font-weight:700;color:var(--gold-lt);">From ₹28,000</div>
+      </div>
+      <div class="glass" style="border-radius:var(--r-xl);padding:var(--sp-xl);text-align:center;">
+        <div style="font-size:2rem;margin-bottom:.75rem;">🪟</div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Ocean View</div>
+        <div style="font-size:.82rem;color:var(--muted);margin-bottom:var(--sp-md);">Fixed window with sea views</div>
+        <div style="font-family:var(--font-serif);font-size:1.3rem;font-weight:700;color:var(--gold-lt);">From ₹38,000</div>
+      </div>
+      <div class="glass" style="border-radius:var(--r-xl);padding:var(--sp-xl);text-align:center;border-color:rgba(201,168,76,.3);">
+        <div style="font-size:2rem;margin-bottom:.75rem;">🏖</div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Balcony Cabin</div>
+        <div style="font-size:.82rem;color:var(--muted);margin-bottom:var(--sp-md);">Private balcony, fresh ocean air</div>
+        <div style="font-family:var(--font-serif);font-size:1.3rem;font-weight:700;color:var(--gold-lt);">From ₹55,000</div>
+      </div>
+      <div class="glass" style="border-radius:var(--r-xl);padding:var(--sp-xl);text-align:center;background:rgba(201,168,76,.06);border-color:rgba(201,168,76,.4);">
+        <div style="font-size:2rem;margin-bottom:.75rem;">👑</div>
+        <div style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Suite</div>
+        <div style="font-size:.82rem;color:var(--muted);margin-bottom:var(--sp-md);">Living room, butler, premium dining</div>
+        <div style="font-family:var(--font-serif);font-size:1.3rem;font-weight:700;color:var(--gold-lt);">From ₹1,20,000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><p style="font-size:.78rem;color:rgba(255,255,255,.3);text-align:center;">© 2026 VoyageAI. All rights reserved.</p></div></footer>
+<script src="../js/main.js"></script>
+<script>
+const cd=document.getElementById('crdate'); const tmrw=new Date(); tmrw.setDate(tmrw.getDate()+30);
+if(cd){cd.value=tmrw.toISOString().split('T')[0];cd.min=new Date().toISOString().split('T')[0];}
+
+const CRUISES=[
+  {ship:'Costa Serena',route:'Mumbai → Goa → Marmugao → Mumbai',nights:4,from:'Mumbai',dest:'Arabian Sea',img:'https://images.unsplash.com/photo-1548574505-5e239809ee19?w=500&q=80',price:28500,line:'Costa Cruises',includes:['All meals','Entertainment','Pool access'],cabin:'Interior Cabin',rating:4.2,type:'Weekend'},
+  {ship:'Norwegian Dawn',route:'Singapore → Penang → Phuket → Singapore',nights:7,from:'Singapore',dest:'South East Asia',img:'https://images.unsplash.com/photo-1539622106114-e0df812097e6?w=500&q=80',price:68000,line:'Norwegian Cruise Line',includes:['All meals','Open bar','Spa credit','Shore excursions'],cabin:'Balcony Cabin',rating:4.6,type:'7–14 Nights'},
+  {ship:'MSC Grandiosa',route:'Barcelona → Marseille → Genoa → Rome → Barcelona',nights:7,from:'Barcelona',dest:'Mediterranean',img:'https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=500&q=80',price:89000,line:'MSC Cruises',includes:['All meals','Entertainment','Port taxes'],cabin:'Ocean View',rating:4.4,type:'7–14 Nights'},
+  {ship:'Royal Caribbean Harmony',route:'Miami → St. Maarten → San Juan → CocoCay → Miami',nights:8,from:'Miami',dest:'Caribbean',img:'https://images.unsplash.com/photo-1548574505-5e239809ee19?w=500&q=80',price:1,line:'Royal Caribbean',includes:['All meals','Entertainment','Sports activities','Kids club'],cabin:'Balcony Cabin',rating:4.8,type:'7–14 Nights'},
+  {ship:'Queen Mary 2',route:'Southampton → New York → Boston → Quebec → Southampton',nights:14,from:'Southampton',dest:'North Atlantic',img:'https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=500&q=80',price:185000,line:'Cunard Line',includes:['White-glove dining','Butler service','Spa','Planetarium','Library'],cabin:'Grand Suite',rating:4.9,type:'7–14 Nights'},
+  {ship:'Celebrity Edge',route:'Dubai → Muscat → Mumbai → Goa → Dubai',nights:12,from:'Dubai',dest:'Indian Ocean',img:'https://images.unsplash.com/photo-1539622106114-e0df812097e6?w=500&q=80',price:125000,line:'Celebrity Cruises',includes:['Premium dining','Drinks package','WiFi','Fitness classes'],cabin:'Balcony Suite',rating:4.7,type:'7–14 Nights'},
+];
+CRUISES[3].price=125000; // fix the 1
+
+function renderCruises(cruises) {
+  const grid=document.getElementById('cruiseGrid');
+  grid.innerHTML=cruises.map((c,i)=>`
+    <div class="cruise-card" style="animation:fadeInUp .4s ${i*.07}s both;">
+      <div class="cruise-card-img">
+        <img src="${c.img}" alt="${c.route}" loading="lazy"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(5,10,24,.8))"></div>
+        <span class="cruise-ship-name">${c.ship}</span>
+      </div>
+      <div class="cruise-card-body">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.5rem;">
+          <div class="cruise-route">${c.route}</div>
+          <div style="font-family:var(--font-serif);font-size:1rem;color:var(--gold);font-weight:700;">${c.rating}★</div>
+        </div>
+        <div style="font-size:.75rem;color:var(--gold);font-family:var(--font-ui);font-weight:600;margin-bottom:.5rem;">${c.line}</div>
+        <div class="cruise-details">
+          <span class="cruise-detail">🌙 ${c.nights} Nights</span>
+          <span class="cruise-detail">🚢 ${c.cabin}</span>
+          <span class="cruise-detail">🌊 ${c.dest}</span>
+        </div>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:var(--sp-md);">
+          ${c.includes.map(inc=>`<span class="pkg-highlight-tag">${inc}</span>`).join('')}
+        </div>
+        <div class="cruise-card-footer">
+          <div>
+            <div style="font-size:.7rem;color:var(--muted);font-family:var(--font-ui);">from per person</div>
+            <div style="font-family:var(--font-serif);font-size:1.5rem;font-weight:700;color:var(--gold-lt);">₹${c.price.toLocaleString('en-IN')}</div>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="bookCruise('${c.ship}',${c.price})">Book Cruise</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function doCruiseSearch(e){
+  e.preventDefault();
+  const dest=document.getElementById('crdest').value;
+  const grid=document.getElementById('cruiseGrid');
+  grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:3rem;"><div class="spinner" style="margin:0 auto 1rem;"></div><p style="color:var(--muted);">Finding cruises…</p></div>`;
+  await new Promise(r=>setTimeout(r,900));
+  const filtered=dest&&dest!=='Any Destination'?CRUISES.filter(c=>c.dest.includes(dest.split(' ')[0])):CRUISES;
+  renderCruises(filtered.length?filtered:CRUISES);
+}
+
+function bookCruise(ship,price){ showToast(`🚢 ${ship} — Cruise enquiry submitted! Our specialist will call you within 24 hours.`,'success',5000); }
+window.addEventListener('load',()=>renderCruises(CRUISES));
+</script>
+</body>
+</html>

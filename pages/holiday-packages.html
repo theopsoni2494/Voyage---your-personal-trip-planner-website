@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holiday Packages — VoyageAI</title>
+  <meta name="description" content="Curated holiday packages from basic to luxury. Customised tours for every budget." />
+  <meta name="theme-color" content="#050A18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="loader-overlay" id="pageLoader"><div class="spinner"></div><div class="loader-brand">Voyage<span>AI</span></div></div>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<nav class="navbar scrolled" id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="logo-icon">✈</div>Voyage<span>AI</span></a>
+  <ul class="nav-links">
+    <li><a href="flights.html">Flights</a></li><li><a href="hotels.html">Hotels</a></li>
+    <li><a href="holiday-packages.html" class="active">Packages</a></li>
+    <li><a href="trains.html">Trains</a></li><li><a href="visa.html">Visa</a></li><li><a href="cruise.html">Cruise</a></li>
+  </ul>
+  <div class="nav-actions"><a href="#" class="btn btn-glass btn-sm">Sign In</a><a href="#" class="btn btn-gold btn-sm">Get Started</a></div>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html">🏠 Home</a><a href="flights.html">✈ Flights</a><a href="hotels.html">🏨 Hotels</a>
+  <a href="trains.html">🚂 Trains</a><a href="buses.html">🚌 Buses</a><a href="cabs.html">🚖 Cabs</a>
+  <a href="holiday-packages.html">🌴 Packages</a><a href="visa.html">📋 Visa</a>
+  <a href="cruise.html">🚢 Cruise</a><a href="travel-insurance.html">🛡 Insurance</a><a href="currency-exchange.html">💱 Currency</a>
+</div>
+
+<!-- HERO -->
+<div class="page-hero" style="padding-bottom:120px;">
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <div class="page-hero-content container">
+    <p class="section-label">Curated Journeys</p>
+    <h1 class="page-hero-title">Holiday Packages</h1>
+    <p class="page-hero-sub">From barefoot budgets to black-card luxury — every journey, perfectly crafted.</p>
+    <!-- Tier filter tabs -->
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:var(--sp-xl);">
+      <button class="btn btn-glass" id="tier-all" onclick="filterTier('all',this)">All Packages</button>
+      <button class="btn btn-glass" id="tier-basic" onclick="filterTier('basic',this)">Basic</button>
+      <button class="btn btn-glass" id="tier-standard" onclick="filterTier('standard',this)">Standard</button>
+      <button class="btn btn-glass" id="tier-premium" onclick="filterTier('premium',this)">Premium</button>
+      <button class="btn btn-glass" id="tier-luxury" onclick="filterTier('luxury',this)" style="background:rgba(201,168,76,.15);color:var(--gold-lt);border-color:rgba(201,168,76,.35);">✦ Luxury</button>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH BAR -->
+<div style="background:var(--navy);padding:var(--sp-lg) 0;">
+  <div class="container">
+    <form class="search-form-row cols-3" onsubmit="filterPackages(event)" style="background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--r-xl);padding:var(--sp-lg);">
+      <div class="form-group">
+        <label class="form-label" for="pkDest">Destination</label>
+        <input class="form-input" id="pkDest" type="text" placeholder="Country, city or region…" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="pkDuration">Duration</label>
+        <select class="form-select" id="pkDuration">
+          <option value="">Any Duration</option>
+          <option>3–5 Nights</option><option>6–7 Nights</option>
+          <option>8–10 Nights</option><option>11+ Nights</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="pkType">Trip Type</label>
+        <select class="form-select" id="pkType">
+          <option value="">All Types</option>
+          <option>Honeymoon</option><option>Family</option>
+          <option>Adventure</option><option>Beach</option>
+          <option>Cultural</option><option>Solo</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Search Packages</button>
+    </form>
+  </div>
+</div>
+
+<!-- PACKAGES GRID -->
+<section class="section">
+  <div class="container">
+    <div id="tierLabel" style="margin-bottom:var(--sp-xl);">
+      <p class="section-label">All Tiers</p>
+      <h2 class="section-title" id="tierTitle">All Holiday Packages</h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="packages-grid" id="packagesGrid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGE DETAIL MODAL -->
+<div class="modal-backdrop" id="pkgModal" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:680px;">
+    <div class="modal-header">
+      <h3 class="modal-title" id="pkgModalTitle">Package Details</h3>
+      <button class="modal-close" onclick="closePkgModal()">✕</button>
+    </div>
+    <div class="modal-body" id="pkgModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-glass" onclick="closePkgModal()">Close</button>
+      <button class="btn btn-gold" id="pkgBookBtn">Book This Package</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer"><div class="container"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:var(--sp-xl);border-bottom:1px solid rgba(255,255,255,.06);"><a href="../index.html" class="nav-logo"><div class="logo-icon">✈</div>Voyage<span>AI</span></a></div><p style="font-size:.78rem;color:rgba(255,255,255,.3);margin-top:var(--sp-xl);text-align:center;">© 2026 VoyageAI. All rights reserved.</p></div></footer>
+
+<script src="../js/main.js"></script>
+<script>
+const ALL_PACKAGES = [
+  // BASIC
+  {id:1,tier:'basic',dest:'Goa, India',title:'Goa Sun & Sand Escape',nights:4,pax:2,price:18999,img:'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80',tags:['Beach Hotel','Breakfast','Airport Transfer','Sightseeing'],type:'Beach',includes:['3-star beachside hotel','Daily breakfast','Return airport transfers','Half-day North Goa tour','Travel assistance'],flightClass:'Economy',itinerary:['Day 1: Arrival & check-in, evening beach walk','Day 2: North Goa sightseeing tour','Day 3: South Goa beaches & Dudhsagar Falls excursion','Day 4: Leisure, shopping, departure']},
+  {id:2,tier:'basic',dest:'Ooty & Coorg, India',title:'South India Hills Retreat',nights:5,pax:2,price:22500,img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80',tags:['Hill Station','Breakfast','Cab'],type:'Nature',includes:['3-star resort','Breakfast','Private cab','Botanical garden visit'],flightClass:'Economy',itinerary:['Day 1: Arrive Coimbatore, drive to Ooty','Day 2: Ooty sightseeing','Day 3: Drive to Coorg','Day 4: Coorg coffee plantation tour','Day 5: Departure']},
+  {id:3,tier:'basic',dest:'Manali, India',title:'Manali Snow Adventure',nights:5,pax:2,price:25999,img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',tags:['Budget Hotel','Adventure','Paragliding','Solang Valley'],type:'Adventure',includes:['2-star hotel','Breakfast','Cab transfers','Solang Valley trip'],flightClass:'Economy',itinerary:['Day 1: Arrive Manali','Day 2: Solang Valley snow','Day 3: Rohtang Pass','Day 4: Local sightseeing','Day 5: Departure']},
+  // STANDARD
+  {id:4,tier:'standard',dest:'Thailand',title:'Bangkok & Phuket Adventure',nights:6,pax:2,price:42999,img:'https://images.unsplash.com/photo-1508009603885-50cf7c8dd0d5?w=600&q=80',tags:['4★ Hotel','Breakfast','City Tour','Island Hopping','Visa Assist'],type:'Beach',includes:['4-star hotel','Breakfast included','Return flights from Mumbai','Bangkok city tour','Phi Phi Islands trip','Visa on arrival assistance'],flightClass:'Economy',itinerary:['Day 1: Arrive Bangkok, city transfer','Day 2: Bangkok city tour – temples & markets','Day 3: Flight to Phuket','Day 4: Phi Phi Islands tour','Day 5: Patong Beach & nightlife','Day 6: Departure']},
+  {id:5,tier:'standard',dest:'Bali, Indonesia',title:'Bali Spiritual & Beach Tour',nights:7,pax:2,price:48500,img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80',tags:['4★ Villa','Breakfast','Spa','Rice Terraces','Temple Tour'],type:'Cultural',includes:['4-star private villa','Daily breakfast','Return flights','Ubud temple tour','Tegallalang rice terrace','Bali cooking class'],flightClass:'Economy',itinerary:['Days 1–2: Seminyak beach & leisure','Day 3: Ubud temples & monkey forest','Day 4: Rice terraces & volcano','Day 5: Spa day & Kecak dance','Day 6: Nusa Dua snorkeling','Day 7: Departure']},
+  {id:6,tier:'standard',dest:'Singapore & Malaysia',title:'Singapore to KL Explorer',nights:6,pax:2,price:55999,img:'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80',tags:['4★ Hotel','Breakfast','Gardens by the Bay','Petronas Towers'],type:'City',includes:['4-star hotels','Breakfast','Return flights','Gardens by Bay night show','Universal Studios','KL day tour'],flightClass:'Economy',itinerary:['Days 1–3: Singapore – Marina Bay, Sentosa, Orchard','Day 4: Bus to KL','Day 5: Petronas, Batu Caves','Day 6: Shopping & departure']},
+  // PREMIUM
+  {id:7,tier:'premium',dest:'Dubai, UAE',title:'Dubai Luxe City Experience',nights:5,pax:2,price:89999,img:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80',tags:['5★ Hotel','All Meals','Desert Safari','Burj Khalifa','Private Transfer'],type:'City',includes:['5-star city hotel','All meals included','Business class flights','Burj Khalifa At The Top','Desert safari & BBQ dinner','Dubai Frame & old town tour','Private luxury transfers'],flightClass:'Business',itinerary:['Day 1: Arrive in luxury, private transfer, welcome dinner','Day 2: Downtown Dubai, Burj Khalifa sunset','Day 3: Desert Safari & BBQ under stars','Day 4: Dubai Mall, Gold Souk, Dhow Cruise','Day 5: Leisure & departure']},
+  {id:8,tier:'premium',dest:'Japan',title:'Cherry Blossom Japan Odyssey',nights:8,pax:2,price:145000,img:'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80',tags:['Ryokan Stay','Breakfast','JR Pass','Kyoto','Tea Ceremony'],type:'Cultural',includes:['Traditional ryokan + city hotel','Breakfast included','Return flights','14-day JR Pass','Tokyo city tour','Kyoto day trip','Tea ceremony experience','Robot restaurant dinner'],flightClass:'Economy',itinerary:['Days 1–3: Tokyo – Shibuya, Shinjuku, teamLab','Day 4: Bullet train to Kyoto','Days 5–6: Arashiyama, Fushimi Inari, geisha district','Day 7: Nara deer park & sake tasting','Day 8: Return to Tokyo & departure']},
+  {id:9,tier:'premium',dest:'Greece',title:'Santorini & Athens Revelation',nights:8,pax:2,price:165000,img:'https://images.unsplash.com/photo-1533105079780-92b9be482077?w=600&q=80',tags:['Cave Suite','Breakfast','Sunset Cruise','Acropolis','Wine Tour'],type:'Honeymoon',includes:['Cave hotel Santorini','Boutique hotel Athens','Breakfast daily','Business class flights','Caldera sunset cruise','Acropolis private tour','Wine & food experience'],flightClass:'Business',itinerary:['Days 1–2: Athens – Acropolis, Plaka','Day 3: Ferry to Santorini','Days 4–6: Oia, Fira, caldera cruise','Day 7: Wine & volcano tour','Day 8: Departure from Athens']},
+  // LUXURY
+  {id:10,tier:'luxury',dest:'Maldives',title:'Maldives Overwater Paradise',nights:7,pax:2,price:225000,img:'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80',tags:['Overwater Villa','All-Inclusive','Seaplane Transfer','Spa','Butler Service'],type:'Honeymoon',includes:['Overwater glass-floor villa','Full all-inclusive meals & drinks','First class return flights','Seaplane transfer to resort','Couples spa treatment daily','Snorkeling & scuba diving','Private beach dinner under stars','Dedicated butler'],flightClass:'First Class',itinerary:['Day 1: Arrive Malé, seaplane to private island resort','Days 2–3: Snorkeling, reef diving, watersports','Day 4: Couples spa day & sunset cruise','Day 5: Uninhabited island picnic','Day 6: Bioluminescent beach & fire show','Day 7: Final breakfast, seaplane departure']},
+  {id:11,tier:'luxury',dest:'Switzerland & France',title:'European Alpine Grand Tour',nights:10,pax:2,price:350000,img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80',tags:['5★ Châteaux','Fine Dining','Private Guide','Swiss Rail Pass','Chamonix'],type:'Adventure',includes:['Historic châteaux & 5-star hotels','Fine dining at Michelin restaurants','Business class flights','Swiss Rail first-class pass','Private English-speaking guide','Mont Blanc cable car','Geneva lake cruise','Paris Seine dinner cruise'],flightClass:'Business',itinerary:['Days 1–2: Geneva – Old Town, UN Quarter, lake cruise','Day 3: Chamonix & Mont Blanc','Days 4–5: Interlaken, Jungfraujoch','Days 6–7: Lucerne & Zurich','Days 8–9: Paris – Louvre, Eiffel, Versailles','Day 10: Seine dinner cruise & departure']},
+  {id:12,tier:'luxury',dest:'Seychelles',title:'Seychelles Island Castaway',nights:8,pax:2,price:395000,img:'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80',tags:['Private Island Villa','All-Inclusive','Yacht Charter','Turtle Watching','Helicopter Transfer'],type:'Honeymoon',includes:['Private island villa','All-inclusive premium dining & cocktails','First class flights','Helicopter resort transfer','Private yacht day charter','Snorkeling & diving gear','Rainforest nature walk','In-villa spa treatment'],flightClass:'First Class',itinerary:['Day 1: Arrive Mahé, helicopter to private island','Days 2–3: Beach, snorkeling, marine reserve','Day 4: Yacht charter – Praslin & La Digue','Day 5: Rainforest trek & waterfall','Day 6: Private beach fire dinner & stargazing','Days 7–8: Final leisure & departure']},
+];
+
+let currentTier = 'all';
+
+function renderPackages(packages) {
+  const grid = document.getElementById('packagesGrid');
+  grid.innerHTML = packages.length ? packages.map((p,i)=>`
+    <div class="pkg-card" style="animation:fadeInUp .5s ${i*.07}s both;cursor:pointer;" onclick="openPkgModal(${p.id})">
+      <div class="pkg-image-wrap">
+        <img src="${p.img}" alt="${p.title}" loading="lazy" />
+        <div class="pkg-image-overlay"></div>
+        <span class="pkg-tier-badge tier-${p.tier}">${p.tier==='luxury'?'✦ Luxury':p.tier.charAt(0).toUpperCase()+p.tier.slice(1)}</span>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-location">${p.dest}</div>
+        <div class="pkg-title">${p.title}</div>
+        <div class="pkg-meta">
+          <span class="pkg-meta-item">🌙 ${p.nights} Nights</span>
+          <span class="pkg-meta-item">👥 ${p.pax} Adults</span>
+          <span class="pkg-meta-item">✈ ${p.flightClass}</span>
+        </div>
+        <div class="pkg-highlights">${p.tags.map(t=>`<span class="pkg-highlight-tag">${t}</span>`).join('')}</div>
+        <div class="pkg-footer">
+          <div>
+            <div class="pkg-price-label">Starting from</div>
+            <div class="pkg-price">₹${p.price.toLocaleString('en-IN')} <span>/person</span></div>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="event.stopPropagation();openPkgModal(${p.id})">View Details</button>
+        </div>
+      </div>
+    </div>
+  `).join('') : '<div style="text-align:center;padding:3rem;color:var(--muted);font-family:var(--font-ui);grid-column:1/-1;">No packages found. Try different filters.</div>';
+}
+
+function filterTier(tier, btn) {
+  currentTier = tier;
+  document.querySelectorAll('[onclick*="filterTier"]').forEach(b=>{ b.className='btn btn-glass'; });
+  if (btn) { btn.style.background='rgba(201,168,76,.2)'; btn.style.color='var(--gold-lt)'; btn.style.borderColor='rgba(201,168,76,.5)'; }
+  const filtered = tier==='all' ? ALL_PACKAGES : ALL_PACKAGES.filter(p=>p.tier===tier);
+  const titles = {all:'All Holiday Packages',basic:'Basic Packages',standard:'Standard Packages',premium:'Premium Packages',luxury:'Luxury Packages'};
+  const labels = {all:'All Tiers',basic:'Budget Friendly',standard:'Great Value',premium:'Premium Experience',luxury:'Ultra Luxury'};
+  document.getElementById('tierTitle').textContent = titles[tier];
+  document.querySelector('#tierLabel .section-label').textContent = labels[tier];
+  renderPackages(filtered);
+}
+
+function filterPackages(e) {
+  e.preventDefault();
+  const dest  = document.getElementById('pkDest').value.toLowerCase();
+  const type  = document.getElementById('pkType').value;
+  let filtered = currentTier==='all' ? ALL_PACKAGES : ALL_PACKAGES.filter(p=>p.tier===currentTier);
+  if (dest) filtered = filtered.filter(p=>p.dest.toLowerCase().includes(dest)||p.title.toLowerCase().includes(dest));
+  if (type) filtered = filtered.filter(p=>p.type===type);
+  renderPackages(filtered);
+}
+
+function openPkgModal(id) {
+  const p = ALL_PACKAGES.find(x=>x.id===id);
+  if (!p) return;
+  document.getElementById('pkgModalTitle').textContent = p.title;
+  document.getElementById('pkgModalBody').innerHTML = `
+    <img src="${p.img}" alt="${p.title}" style="width:100%;height:200px;object-fit:cover;border-radius:var(--r-lg);margin-bottom:var(--sp-lg);" loading="lazy"/>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:var(--sp-lg);">
+      <span class="pkg-tier-badge tier-${p.tier}">${p.tier.charAt(0).toUpperCase()+p.tier.slice(1)}</span>
+      <span class="badge badge-blue">🌙 ${p.nights} Nights</span>
+      <span class="badge badge-gold">✈ ${p.flightClass}</span>
+      <span class="badge badge-green">${p.type}</span>
+    </div>
+    <h4 style="font-family:var(--font-ui);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;">What's Included</h4>
+    <ul style="margin-bottom:var(--sp-lg);">${p.includes.map(i=>`<li style="display:flex;align-items:flex-start;gap:.5rem;padding:.35rem 0;font-size:.85rem;color:rgba(255,255,255,.8);font-family:var(--font-ui);border-bottom:1px solid rgba(255,255,255,.05);"><span style="color:#4CD964;">✓</span>${i}</li>`).join('')}</ul>
+    <h4 style="font-family:var(--font-ui);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;">Itinerary</h4>
+    <div>${p.itinerary.map((day,i)=>`<div style="display:flex;gap:.75rem;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.83rem;color:rgba(255,255,255,.75);font-family:var(--font-ui);"><span style="color:var(--gold);font-weight:700;min-width:60px;">${i===0?'Day 1':`Day ${i+1}`}</span><span>${day}</span></div>`).join('')}</div>
+    <div style="margin-top:var(--sp-xl);padding:var(--sp-lg);background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:var(--r-lg);display:flex;justify-content:space-between;align-items:center;">
+      <div><div style="font-size:.72rem;color:var(--muted);font-family:var(--font-ui);">Total per person</div><div style="font-family:var(--font-serif);font-size:2rem;font-weight:700;color:var(--gold-lt);">₹${p.price.toLocaleString('en-IN')}</div></div>
+      <div style="font-size:.78rem;color:var(--muted);font-family:var(--font-ui);">All taxes & fees incl.<br/>Customisable on request</div>
+    </div>
+  `;
+  document.getElementById('pkgBookBtn').onclick = () => { closePkgModal(); showToast(`🌴 ${p.title} — Enquiry sent! Our travel expert will call you shortly.`, 'success', 5000); };
+  document.getElementById('pkgModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePkgModal() { document.getElementById('pkgModal').classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('pkgModal').addEventListener('click', e=>{ if(e.target===document.getElementById('pkgModal')) closePkgModal(); });
+
+// Init
+window.addEventListener('load', () => {
+  const p = new URLSearchParams(window.location.search);
+  const tier = p.get('budget') || 'all';
+  filterTier(tier, document.getElementById(`tier-${tier}`));
+  if(p.get('dest')) document.getElementById('pkDest').value=p.get('dest');
+  if(p.get('type')) document.getElementById('pkType').value=p.get('type');
+});
+</script>
+</body>
+</html>

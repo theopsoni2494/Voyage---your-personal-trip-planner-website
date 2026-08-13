@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Insurance — VoyageAI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="loader-overlay" id="pageLoader"><div class="spinner"></div><div class="loader-brand">Voyage<span>AI</span></div></div>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+<nav class="navbar scrolled" id="navbar">
+  <a href="../index.html" class="nav-logo"><div class="logo-icon">✈</div>Voyage<span>AI</span></a>
+  <ul class="nav-links"><li><a href="flights.html">Flights</a></li><li><a href="hotels.html">Hotels</a></li><li><a href="holiday-packages.html">Packages</a></li><li><a href="visa.html">Visa</a></li><li><a href="cruise.html">Cruise</a></li><li><a href="travel-insurance.html" class="active">Insurance</a></li></ul>
+  <div class="nav-actions"><a href="#" class="btn btn-glass btn-sm">Sign In</a><a href="#" class="btn btn-gold btn-sm">Get Started</a></div>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html">🏠 Home</a><a href="flights.html">✈ Flights</a><a href="hotels.html">🏨 Hotels</a><a href="trains.html">🚂 Trains</a><a href="buses.html">🚌 Buses</a><a href="cabs.html">🚖 Cabs</a><a href="holiday-packages.html">🌴 Packages</a><a href="visa.html">📋 Visa</a><a href="cruise.html">🚢 Cruise</a><a href="travel-insurance.html">🛡 Insurance</a><a href="currency-exchange.html">💱 Currency</a></div>
+
+<div class="page-hero">
+  <div class="page-hero-bg" style="background:radial-gradient(ellipse at center,rgba(52,199,89,.15) 0%,transparent 70%);"></div>
+  <div class="page-hero-content container">
+    <p class="section-label">Travel with Peace of Mind</p>
+    <h1 class="page-hero-title">Travel Insurance</h1>
+    <p class="page-hero-sub">Comprehensive coverage for medical emergencies, trip cancellations, baggage loss & more.</p>
+  </div>
+</div>
+
+<!-- QUICK QUOTE -->
+<div style="background:var(--navy);padding:var(--sp-xl) 0;">
+  <div class="container"><div class="search-widget"><div class="search-panels"><div class="search-panel active">
+    <form class="search-form-row cols-4" onsubmit="getQuote(event)">
+      <div class="form-group"><label class="form-label" for="idest">Destination</label>
+        <select class="form-select" id="idest">
+          <option>International</option><option>Domestic (India)</option>
+          <option>Asia</option><option>Europe</option><option>USA/Canada</option>
+          <option>Worldwide</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label" for="idepart">Departure Date</label><input class="form-input" id="idepart" type="date" /></div>
+      <div class="form-group"><label class="form-label" for="ireturn">Return Date</label><input class="form-input" id="ireturn" type="date" /></div>
+      <div class="form-group"><label class="form-label" for="itravellers">Travellers</label>
+        <select class="form-select" id="itravellers">
+          <option>1 Adult</option><option>2 Adults</option><option>Family (2+2)</option><option>Senior Citizen</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-gold btn-lg" style="align-self:flex-end;">Get Instant Quote</button>
+    </form>
+  </div></div></div></div>
+</div>
+
+<!-- PLANS -->
+<section class="section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--sp-2xl);" data-reveal>
+      <p class="section-label">Choose Your Plan</p>
+      <h2 class="section-title" id="plansTitle">Insurance Plans</h2>
+      <p class="section-subtitle" style="margin:0 auto var(--sp-lg);">All plans include 24/7 global emergency assistance.</p>
+    </div>
+    <div class="insurance-plans" id="insurancePlans">
+      <!-- JS populated -->
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE COMPARISON TABLE -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--sp-2xl);">
+      <p class="section-label">What's Covered</p>
+      <h2 class="section-title">Coverage Comparison</h2>
+    </div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;min-width:640px;">
+        <thead>
+          <tr>
+            <th style="padding:.85rem 1rem;text-align:left;font-family:var(--font-ui);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(255,255,255,.08);">Coverage</th>
+            <th style="padding:.85rem;text-align:center;font-family:var(--font-ui);font-size:.75rem;color:#64B5F6;border-bottom:1px solid rgba(255,255,255,.08);">Essential</th>
+            <th style="padding:.85rem;text-align:center;font-family:var(--font-ui);font-size:.75rem;color:#4CD964;border-bottom:1px solid rgba(255,255,255,.08);">Standard</th>
+            <th style="padding:.85rem;text-align:center;font-family:var(--font-ui);font-size:.75rem;color:var(--gold-lt);border-bottom:1px solid rgba(255,255,255,.08);">Premium</th>
+            <th style="padding:.85rem;text-align:center;font-family:var(--font-ui);font-size:.75rem;color:#C77DFF;border-bottom:1px solid rgba(255,255,255,.08);">✦ Elite</th>
+          </tr>
+        </thead>
+        <tbody id="coverageTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--sp-2xl);"><p class="section-label">Our Promise</p><h2 class="section-title">Why VoyageAI Insurance</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--sp-xl);">
+      <div class="service-card"><div class="service-icon icon-insurance">⚡</div><div class="service-name">Instant Issuance</div><div class="service-desc">Policy issued in under 60 seconds</div></div>
+      <div class="service-card"><div class="service-icon icon-hotels">🌍</div><div class="service-name">Global Coverage</div><div class="service-desc">Covered in 180+ countries</div></div>
+      <div class="service-card"><div class="service-icon icon-visa">📱</div><div class="service-name">Cashless Hospitals</div><div class="service-desc">5,000+ network hospitals</div></div>
+      <div class="service-card"><div class="service-icon icon-currency">🕐</div><div class="service-name">24/7 Support</div><div class="service-desc">Emergency helpline always on</div></div>
+      <div class="service-card"><div class="service-icon icon-flights">⚖️</div><div class="service-name">Easy Claims</div><div class="service-desc">Online claims in 3 steps</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><p style="font-size:.78rem;color:rgba(255,255,255,.3);text-align:center;">© 2026 VoyageAI. All rights reserved. Insurance products are underwritten by licensed partners.</p></div></footer>
+<script src="../js/main.js"></script>
+<script>
+// Dates
+const dep=document.getElementById('idepart'); const ret=document.getElementById('ireturn');
+const today=new Date(); const t1=new Date(today); t1.setDate(today.getDate()+7); const t2=new Date(today); t2.setDate(today.getDate()+14);
+if(dep){dep.value=t1.toISOString().split('T')[0];dep.min=today.toISOString().split('T')[0];}
+if(ret){ret.value=t2.toISOString().split('T')[0];ret.min=t1.toISOString().split('T')[0];}
+
+const PLANS=[
+  {name:'Essential',coverage:'Basic medical & trip cover',price:499,period:'per trip',color:'64B5F6',features:[
+    {text:'Medical emergencies up to ₹5 Lakh',included:true},
+    {text:'Trip cancellation up to ₹30,000',included:true},
+    {text:'Baggage loss up to ₹10,000',included:true},
+    {text:'Flight delay compensation',included:true},
+    {text:'Adventure sports cover',included:false},
+    {text:'Pre-existing condition cover',included:false},
+    {text:'Rental car damage',included:false},
+    {text:'Political evacuation',included:false},
+  ]},
+  {name:'Standard',coverage:'Comprehensive international cover',price:899,period:'per trip',featured:true,color:'4CD964',features:[
+    {text:'Medical emergencies up to ₹25 Lakh',included:true},
+    {text:'Trip cancellation up to ₹1 Lakh',included:true},
+    {text:'Baggage loss up to ₹25,000',included:true},
+    {text:'Flight delay compensation',included:true},
+    {text:'Adventure sports cover',included:true},
+    {text:'Pre-existing condition cover',included:false},
+    {text:'Rental car damage',included:true},
+    {text:'Political evacuation',included:false},
+  ]},
+  {name:'Premium',coverage:'Premium protection worldwide',price:1599,period:'per trip',color:'C9A84C',features:[
+    {text:'Medical emergencies up to ₹75 Lakh',included:true},
+    {text:'Trip cancellation — full refund',included:true},
+    {text:'Baggage loss up to ₹75,000',included:true},
+    {text:'Flight delay compensation',included:true},
+    {text:'Adventure sports cover',included:true},
+    {text:'Pre-existing condition cover',included:true},
+    {text:'Rental car damage',included:true},
+    {text:'Political evacuation',included:true},
+  ]},
+  {name:'Elite',coverage:'Ultra-luxury global cover',price:2999,period:'per trip',color:'C77DFF',features:[
+    {text:'Unlimited medical coverage',included:true},
+    {text:'Trip cancellation — full refund + compensation',included:true},
+    {text:'Baggage — full replacement value',included:true},
+    {text:'Flight delay + lounge access',included:true},
+    {text:'All adventure sports incl. extreme',included:true},
+    {text:'Pre-existing conditions fully covered',included:true},
+    {text:'Rental car + personal car',included:true},
+    {text:'Political evacuation + private charter',included:true},
+  ]},
+];
+
+function renderPlans(multiplier=1){
+  document.getElementById('insurancePlans').innerHTML=PLANS.map(p=>`
+    <div class="insurance-plan ${p.featured?'featured':''}">
+      <div class="plan-name">${p.name}</div>
+      <div class="plan-coverage">${p.coverage}</div>
+      <div class="plan-price-wrap">
+        <div class="plan-price"><sup>₹</sup>${Math.round(p.price*multiplier).toLocaleString('en-IN')}<span>/${p.period}</span></div>
+      </div>
+      <ul class="plan-features">${p.features.map(f=>`<li class="${f.included?'':'excluded'}">${f.text}</li>`).join('')}</ul>
+      <button class="btn ${p.featured?'btn-gold':'btn-glass'}" style="width:100%;" onclick="buyPlan('${p.name}',${Math.round(p.price*multiplier)})">Buy ${p.name}</button>
+    </div>
+  `).join('');
+}
+
+// Coverage table
+const COVERAGE_ROWS=[
+  ['Medical Emergency','₹5L','₹25L','₹75L','Unlimited'],
+  ['Trip Cancellation','₹30,000','₹1L','Full refund','Full + Compensation'],
+  ['Baggage Loss','₹10,000','₹25,000','₹75,000','Full Value'],
+  ['Flight Delay','₹1,500','₹3,000','₹5,000','₹10,000 + Lounge'],
+  ['Adventure Sports','✗','✓','✓','✓ Extreme'],
+  ['Pre-existing Conditions','✗','✗','✓','✓ Full'],
+  ['Personal Accident','₹5L','₹15L','₹30L','₹50L'],
+  ['24/7 Assistance','✓','✓','✓','✓ Concierge'],
+];
+document.getElementById('coverageTable').innerHTML=COVERAGE_ROWS.map(r=>`
+  <tr>${r.map((cell,i)=>`<td style="padding:.8rem 1rem;font-size:.83rem;color:rgba(255,255,255,.8);border-bottom:1px solid rgba(255,255,255,.05);font-family:var(--font-ui);text-align:${i===0?'left':'center'};${cell==='✗'?'color:rgba(255,255,255,.25);':cell==='✓'?'color:#4CD964;font-weight:700;':''}">${cell}</td>`).join('')}</tr>
+`).join('');
+
+async function getQuote(e){
+  e.preventDefault();
+  const dest=document.getElementById('idest').value;
+  const dep=new Date(document.getElementById('idepart').value);
+  const ret=new Date(document.getElementById('ireturn').value);
+  const nights=Math.max(1,Math.round((ret-dep)/(1000*60*60*24)));
+  const multiplier=dest.includes('USA')?3:dest.includes('Europe')?2.5:dest==='Worldwide'?3.5:nights>14?2:1;
+  const btn=e.target.querySelector('[type=submit]'); btn.innerHTML='<span class="search-spinner"></span> Calculating…'; btn.disabled=true;
+  await new Promise(r=>setTimeout(r,900));
+  btn.innerHTML='Get Instant Quote'; btn.disabled=false;
+  renderPlans(multiplier);
+  document.getElementById('plansTitle').textContent=`Plans for ${dest} · ${nights} days`;
+  document.getElementById('insurancePlans').scrollIntoView({behavior:'smooth',block:'start'});
+  showToast(`✅ Quote ready for ${nights}-day ${dest} trip!`,'success');
+}
+
+function buyPlan(name,price){
+  showToast(`🛡 ${name} Plan purchased for ₹${price.toLocaleString('en-IN')}! Policy will be emailed within 2 minutes.`,'success',5000);
+}
+
+window.addEventListener('load',()=>renderPlans());
+</script>
+</body>
+</html>
